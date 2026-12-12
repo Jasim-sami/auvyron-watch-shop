@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AUVYRON | Luxury Watches &amp; Timepieces</title>
+<meta name="description" content="Discover timeless elegance with AUVYRON. Explore a curated collection of luxury timepieces and experience premium style, exceptional service and international reach."/>
+<meta name="keywords" content="AUVYRON, Luxury Watches, Luxury Timepieces, Premium Watches, Luxury Watch Boutique, UAE Luxury Watches, Luxury Watch Collection, Designer Timepieces"/>
+<meta property="og:title" content="AUVYRON | Luxury Watches &amp; Timepieces"/>
+<meta property="og:description" content="Discover timeless elegance with AUVYRON. Explore a curated collection of luxury timepieces and experience premium style, exceptional service and international reach."/>
+<meta property="og:type" content="website"/>
+<meta name="application-name" content="AUVYRON"/>
+<link rel="icon" href="assets/favicon.png"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/vendor/supabase.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root { --canvas:#F5F1E8; --canvas-subtle:#F0ECE2; --card:#FFFFFF; --border:#D9D2C3; --ink:#0B0B0B; --charcoal:#171717; --muted:#8C8C8C; --gold:#C6A56B; --ivory:#F5F1E8; --white:#FFFFFF; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; overflow-x:hidden; }
+  body { background:var(--canvas); color:var(--ink); font-family:'Plus Jakarta Sans',sans-serif; -webkit-font-smoothing:antialiased; }
+  .font-display { font-family:'Cormorant Garamond',serif; }
+  .font-body { font-family:'Plus Jakarta Sans',sans-serif; }
+  .font-mono { font-family:'Space Mono',monospace; }
+  .card { background:var(--card); border:1px solid var(--border); }
+  .btn-primary { background:var(--ink); color:var(--ivory); border-radius:9999px; transition:background .3s, color .3s, transform .2s; }
+  .btn-primary:hover { background:var(--gold); color:var(--ink); }
+  .btn-ghost { border:1px solid var(--border); border-radius:9999px; transition:all .3s; color:var(--ink); }
+  .btn-ghost:hover { border-color:var(--ink); background:var(--canvas-subtle); }
+  .btn-gold { background:var(--gold); color:var(--ink); border-radius:9999px; transition:opacity .2s, transform .2s; }
+  .btn-gold:hover { opacity:.9; transform:translateY(-1px); }
+  .btn-wa { background:#25D366; color:#fff; border-radius:9999px; transition:opacity .2s; }
+  .btn-wa:hover { opacity:.9; }
+  .input { background:var(--canvas); border:1px solid var(--border); border-radius:0; color:var(--ink); }
+  .input:focus { outline:none; border-color:var(--gold); box-shadow:0 0 0 1px var(--gold); }
+  .hide { display:none !important; }
+  .toast { position:fixed; bottom:24px; right:24px; background:var(--ink); color:var(--ivory); padding:12px 18px; border-radius:9999px; font-family:'Space Mono',monospace; font-size:12px; z-index:9999; opacity:0; transition:opacity .3s; }
+  .toast.show { opacity:1; }
+  .modal-backdrop { position:fixed; inset:0; background:rgba(11,11,11,.6); display:flex; align-items:center; justify-content:center; z-index:1600; }
+  .modal { background:var(--card); border:1px solid var(--border); max-width:560px; width:90%; max-height:90vh; overflow:auto; }
+  .drawer { position:fixed; top:0; right:0; width:420px; max-width:92vw; height:100vh; background:var(--card); border-left:1px solid var(--border); z-index:1500; transform:translateX(100%); transition:transform .4s ease; overflow:auto; }
+  .drawer.open { transform:translateX(0); }
+  .overlay { position:fixed; inset:0; background:rgba(11,11,11,.5); z-index:1400; opacity:0; pointer-events:none; transition:opacity .3s; }
+  .overlay.open { opacity:1; pointer-events:auto; }
+  body.locked { overflow:hidden; }
+  img.watch-img { object-fit:cover; width:100%; height:100%; }
+  .wordmark { font-family:'Cormorant Garamond',serif; letter-spacing:0.18em; font-weight:600; }
+  .reveal { opacity:0; transform:translateY(32px); transition:opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity:1; transform:translateY(0); }
+  .img-zoom { overflow:hidden; }
+  .img-zoom img { transition:transform .6s ease; }
+  .img-zoom:hover img { transform:scale(1.06); }
+  #mobileMenu { position:fixed; inset:0; background:#0B0B0B; z-index:2000; transform:translateX(100%); transition:transform .4s ease; }
+  #mobileMenu.open { transform:translateX(0); }
+  body.menu-open { overflow:hidden; }
+  .swatch { width:34px; height:34px; border-radius:50%; border:2px solid transparent; cursor:pointer; transition:transform .2s, border-color .2s; }
+  .swatch:hover { transform:scale(1.08); }
+  .swatch.active { border-color:var(--ink); box-shadow:0 0 0 2px var(--gold); }
+  .thumb { width:72px; height:72px; object-fit:cover; border:1px solid var(--border); cursor:pointer; opacity:.6; transition:opacity .2s, border-color .2s; }
+  .thumb.active { opacity:1; border-color:var(--ink); }
+  .lightbox { position:fixed; inset:0; background:rgba(0,0,0,.92); z-index:3000; display:flex; align-items:center; justify-content:center; }
+  .lightbox img { max-width:90vw; max-height:90vh; object-fit:contain; }
+  .product-detail { position:fixed; inset:0; background:var(--canvas); z-index:1200; overflow:auto; transform:translateY(100%); transition:transform .45s ease; }
+  .product-detail.open { transform:translateY(0); }
+  .brand-lockup { display:flex; align-items:center; gap:12px; }
+  .brand-emblem { height:56px; width:auto; display:block; filter:drop-shadow(0 4px 12px rgba(198,165,107,.22)); }
+  .brand-divider { width:1px; height:40px; background:linear-gradient(180deg,transparent,rgba(198,165,107,.65),transparent); }
+  .brand-wordmark { height:38px; width:auto; display:block; filter:drop-shadow(0 2px 8px rgba(198,165,107,.18)); }
+  .sale-badge { position:absolute; top:12px; left:12px; background:var(--gold); color:var(--ink); font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase; padding:5px 9px; z-index:2; }
+  .price-old { font-family:'Plus Jakarta Sans',sans-serif; font-size:13px; text-decoration:line-through; color:var(--muted); margin-left:8px; font-weight:400; }
+  .admin-tabs { display:flex; flex-wrap:wrap; gap:8px; }
+  @media (max-width: 480px) {
+    .modal { padding:20px !important; }
+    .admin-tabs { gap:6px; }
+  }
+  @media (max-width: 640px) {
+    .brand-lockup { gap:0; }
+    .brand-emblem, .brand-divider { display:none; }
+    .brand-wordmark { height:26px; }
+    .cart-label { display:none; }
+    header > div { padding-left:16px; padding-right:16px; }
+    .hero-overlay { background:linear-gradient(180deg,rgba(11,11,11,.18) 0%,rgba(11,11,11,.55) 40%,rgba(11,11,11,.94) 100%) !important; }
+  }
+  @media (max-width: 380px) {
+    .brand-wordmark { height:23px; }
+  }
+  @media (max-width: 768px) {
+    .hero-bg img { object-position: 74% center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { transition:none !important; opacity:1 !important; transform:none !important; }
+    .product-detail { transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="w-full border-b sticky top-0 z-40" style="border-color:var(--border); background:#0B0B0B;">
+  <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between text-xs tracking-wider uppercase font-mono">
+    <a href="#" id="brandHome" class="brand-lockup" onclick="closeProduct();return false;">
+      <img src="assets/emblem.png" alt="" class="brand-emblem"/>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <img src="assets/wordmark.png" alt="AUVYRON" class="brand-wordmark"/>
+    </a>
+    <nav class="hidden md:flex items-center gap-6">
+      <a href="#catalogue" class="hover:opacity-70 transition-opacity" style="color:#F5F1E8">Collection</a>
+      <a href="#promise" class="hover:opacity-70 transition-opacity" style="color:#F5F1E8">Our Promise</a>
+      <a href="#story" class="hover:opacity-70 transition-opacity" style="color:#F5F1E8">About</a>
+      <a href="#contact" class="hover:opacity-70 transition-opacity" style="color:#F5F1E8">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <button id="cartToggle" aria-label="Cart" class="relative font-mono text-xs px-3 py-1.5" style="color:#F5F1E8">
+        <span class="cart-label">Cart</span> <span id="cartCount" style="background:var(--gold); color:var(--ink); border-radius:9999px; padding:0 6px; margin-left:4px;">0</span>
+      </button>
+      <button id="menuToggle" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Open menu">
+        <span style="width:22px;height:2px;background:#F5F1E8;display:block;"></span>
+        <span style="width:22px;height:2px;background:#F5F1E8;display:block;"></span>
+        <span style="width:22px;height:2px;background:#F5F1E8;display:block;"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobileMenu">
+  <div class="max-w-6xl mx-auto px-6 pt-8 flex items-center justify-between">
+    <img src="assets/logo.png" alt="AUVYRON" style="height:48px; width:auto;"/>
+    <button id="menuClose" class="font-mono text-xs" style="color:#F5F1E8">Close ✕</button>
+  </div>
+  <nav class="px-6 mt-12 flex flex-col gap-6">
+    <a href="#catalogue" class="mobile-link font-display text-4xl" style="color:#F5F1E8">Collection</a>
+    <a href="#promise" class="mobile-link font-display text-4xl" style="color:#F5F1E8">Our Promise</a>
+    <a href="#story" class="mobile-link font-display text-4xl" style="color:#F5F1E8">About</a>
+    <a href="#contact" class="mobile-link font-display text-4xl" style="color:#F5F1E8">Contact</a>
+  </nav>
+</div>
+
+<!-- Cart drawer -->
+<div id="overlay" class="overlay" onclick="closeCart()"></div>
+<div id="cartDrawer" class="drawer">
+  <div class="p-6 border-b" style="border-color:var(--border)">
+    <div class="flex items-center justify-between">
+      <h2 class="font-display text-2xl font-bold" style="color:var(--ink)">Your Cart</h2>
+      <button onclick="closeCart()" class="font-mono text-xs" style="color:var(--muted)">Close ✕</button>
+    </div>
+  </div>
+  <div id="cartItems" class="p-6 space-y-4"></div>
+  <div class="p-6 border-t" style="border-color:var(--border)">
+    <div class="space-y-1 mb-4">
+      <div class="flex items-center justify-between font-mono text-xs"><span style="color:var(--muted)">Subtotal</span><span id="cartSubtotal" style="color:var(--ink)">0</span></div>
+      <div class="flex items-center justify-between font-mono text-xs"><span style="color:var(--muted)">Delivery</span><span id="cartDelivery" style="color:var(--ink)">At checkout</span></div>
+      <div class="flex items-center justify-between pt-2 border-t" style="border-color:var(--border)">
+        <span class="font-mono text-xs uppercase" style="color:var(--muted)">Total</span>
+        <span id="cartTotal" class="font-display text-2xl font-bold" style="color:var(--ink)">0</span>
+      </div>
+    </div>
+    <p id="cartDeliveryNote" class="font-mono text-[10px] mb-3" style="color:var(--muted)"></p>
+    <button onclick="openCheckout()" class="btn-wa w-full py-3 text-xs font-mono uppercase flex items-center justify-center gap-2">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.12 1.528 5.855L.057 23.428a.5.5 0 00.61.61l5.573-1.463A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.88 0-3.638-.503-5.15-1.378l-.37-.22-3.847 1.01 1.028-3.753-.24-.386A9.96 9.96 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+      Order Entire Cart via WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- Product detail page -->
+<div id="productDetail" class="product-detail">
+  <div class="max-w-6xl mx-auto px-6 py-8">
+    <button onclick="closeProduct()" class="font-mono text-xs mb-6" style="color:var(--muted)">← Back to collection</button>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+      <div>
+        <div class="relative bg-canvas-subtle" style="aspect-ratio:1/1;">
+          <img id="pdMain" src="" alt="" style="width:100%;height:100%;object-fit:cover;cursor:zoom-in;" onclick="openLightbox(currentImage())"/>
+          <button onclick="prevImg()" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 px-3 py-2 font-mono text-xs">‹</button>
+          <button onclick="nextImg()" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 px-3 py-2 font-mono text-xs">›</button>
+        </div>
+        <div id="pdThumbs" class="flex gap-2 mt-3 flex-wrap"></div>
+      </div>
+      <div class="space-y-5">
+        <div>
+          <p id="pdBrand" class="font-mono text-xs uppercase tracking-widest" style="color:var(--gold)"></p>
+          <h1 id="pdName" class="font-display text-4xl font-bold tracking-tight" style="color:var(--ink)"></h1>
+          <p id="pdPrice" class="font-display text-2xl font-bold mt-2" style="color:var(--gold)"></p>
+          <p id="pdDelivery" class="font-mono text-[11px] mt-1" style="color:var(--muted)"></p>
+        </div>
+        <p id="pdDesc" class="font-body text-sm leading-relaxed" style="color:var(--muted)"></p>
+        <div id="pdColourBlock">
+          <p class="font-mono text-[11px] uppercase mb-2" style="color:var(--muted)">Colour: <span id="pdColorName" style="color:var(--ink)"></span></p>
+          <div id="pdSwatches" class="flex gap-3"></div>
+        </div>
+        <div id="pdVariantInfo" class="font-mono text-[11px]" style="color:var(--muted)"></div>
+        <div class="flex items-center gap-3">
+          <label class="font-mono text-[11px] uppercase" style="color:var(--muted)">Qty</label>
+          <input id="pdQty" type="number" min="1" value="1" class="input w-20 px-3 py-2 text-sm"/>
+        </div>
+        <div class="flex gap-3">
+          <button id="pdAddToCart" class="btn-primary flex-1 py-3 text-xs font-mono uppercase">Add to Cart</button>
+          <button onclick="openProductOrder()" class="btn-wa flex-1 py-3 text-xs font-mono uppercase flex items-center justify-center gap-2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.12 1.528 5.855L.057 23.428a.5.5 0 00.61.61l5.573-1.463A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.88 0-3.638-.503-5.15-1.378l-.37-.22-3.847 1.01 1.028-3.753-.24-.386A9.96 9.96 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+            Order via WhatsApp
+          </button>
+        </div>
+        <div id="pdSpecs" class="border-t pt-4" style="border-color:var(--border)"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox hide" onclick="closeLightbox()">
+  <img id="lbImg" src="" alt=""/>
+</div>
+
+<!-- Product order modal -->
+<div id="productOrderModal" class="modal-backdrop hide">
+  <div class="modal p-8 space-y-6">
+    <div class="flex items-center justify-between gap-3 border-b pb-3" style="border-color:var(--border)">
+      <h2 class="font-display text-xl font-bold min-w-0" style="color:var(--ink)">Order via WhatsApp</h2>
+      <button onclick="closeProductOrder()" class="font-mono text-xs shrink-0" style="color:var(--muted)">Close ✕</button>
+    </div>
+    <div id="poSummary" class="font-mono text-xs space-y-1" style="color:var(--muted)"></div>
+    <div class="space-y-2">
+      <input id="poName" class="input w-full px-3 py-2 text-sm" placeholder="Full Name *"/>
+      <div>
+        <label class="font-mono text-[10px] uppercase tracking-wider block mb-1" style="color:var(--muted)">Phone Number *</label>
+        <div class="flex gap-2">
+          <select id="poPhoneCode" class="input w-24 sm:w-28 px-2 py-2 text-sm"></select>
+          <input id="poPhone" class="input flex-1 min-w-0 px-3 py-2 text-sm" placeholder="Phone number *"/>
+        </div>
+      </div>
+      <div>
+        <label class="font-mono text-[10px] uppercase tracking-wider block mb-1" style="color:var(--muted)">WhatsApp Number (optional)</label>
+        <div class="flex gap-2">
+          <select id="poWhatsCode" class="input w-24 sm:w-28 px-2 py-2 text-sm"></select>
+          <input id="poWhatsApp" class="input flex-1 min-w-0 px-3 py-2 text-sm" placeholder="WhatsApp number"/>
+        </div>
+      </div>
+      <select id="poCountry" class="input w-full px-3 py-2 text-sm"></select>
+      <input id="poCity" class="input w-full px-3 py-2 text-sm" placeholder="City (optional)"/>
+      <textarea id="poAddress" class="input w-full px-3 py-2 text-sm" rows="2" placeholder="Delivery address (optional)"></textarea>
+      <textarea id="poNotes" class="input w-full px-3 py-2 text-sm" rows="2" placeholder="Notes for the seller (optional)"></textarea>
+    </div>
+    <button onclick="placeProductOrder()" class="btn-wa w-full py-3 text-xs font-mono uppercase flex items-center justify-center gap-2">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.12 1.528 5.855L.057 23.428a.5.5 0 00.61.61l5.573-1.463A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.88 0-3.638-.503-5.15-1.378l-.37-.22-3.847 1.01 1.028-3.753-.24-.386A9.96 9.96 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+      Send Order via WhatsApp
+    </button>
+    <p class="font-mono text-[11px]" style="color:var(--muted)">WhatsApp will open with a pre-filled message. Press Send, then kindly pin your location in the chat so we can deliver accurately.</p>
+  </div>
+</div>
+
+<!-- Checkout lives in the full-screen checkout view below -->
+
+<main>
+  <section class="relative overflow-hidden" id="heroSection" style="min-height:100vh;">
+    <div class="hero-bg absolute inset-0">
+      <img src="assets/hero-watch.svg" alt="AUVYRON watch" style="width:100%;height:100%;object-fit:cover;"/>
+      <div class="hero-overlay" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.35) 0%,rgba(11,11,11,.75) 100%);"></div>
+    </div>
+    <div class="relative z-10 max-w-6xl mx-auto px-6 flex flex-col justify-end pb-20" style="min-height:100vh;">
+      <p class="hero-label font-mono text-xs uppercase tracking-widest mb-4" style="color:var(--gold)">AUVYRON · Luxury Watch Boutique</p>
+      <h1 class="hero-title font-display font-bold tracking-tight mb-4" style="color:var(--ivory); font-size:clamp(2.75rem,7vw,5.5rem); line-height:1.0;">
+        Where Every Second Defines Elegance.
+      </h1>
+      <p class="hero-sub font-body text-base sm:text-lg max-w-xl mb-8" style="color:rgba(245,241,232,.8);">
+        Discover a curated world of exceptional timepieces.
+      </p>
+      <div class="hero-cta flex flex-wrap items-center gap-3">
+        <a href="#catalogue" class="btn-primary px-7 py-3.5 text-xs font-mono uppercase">Explore Collection</a>
+        <a href="#story" class="btn-ghost px-7 py-3.5 text-xs font-mono uppercase" style="color:var(--ivory); border-color:rgba(245,241,232,.4);">Discover AUVYRON</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalogue" class="py-20 border-t reveal" style="border-color:var(--border); background:var(--canvas);">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex items-end justify-between mb-10 gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest mb-2" style="color:var(--gold)">Featured Collection</p>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight" style="color:var(--ink)">Curated Timepieces</h2>
+        </div>
+        <span id="count" class="font-mono text-xs" style="color:var(--muted)">0 pieces</span>
+      </div>
+      <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="empty" class="text-center py-20 font-mono text-sm" style="color:var(--muted)">No timepieces yet. Use Admin to add your first piece.</div>
+    </div>
+  </section>
+
+  <section id="promise" class="py-20 border-t reveal" style="border-color:var(--border); background:var(--charcoal); color:var(--ivory);">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="font-mono text-xs uppercase tracking-widest mb-2" style="color:var(--gold)">Our Promise</p>
+      <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight mb-4" style="color:var(--ivory)">Personal by Design</h2>
+      <p class="font-body text-base leading-relaxed mb-10 max-w-2xl" style="color:rgba(245,241,232,.7);">AUVYRON is an independent boutique with a small, considered selection. Every piece is chosen personally — not pulled from a mass catalogue.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="card p-6" style="background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.1);">
+          <h3 class="font-display text-xl font-bold mb-2" style="color:var(--ivory)">Personally Selected</h3>
+          <p class="font-body text-sm" style="color:rgba(245,241,232,.65);">Chosen one piece at a time, with an eye for detail and character.</p>
+        </div>
+        <div class="card p-6" style="background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.1);">
+          <h3 class="font-display text-xl font-bold mb-2" style="color:var(--ivory)">One-to-One</h3>
+          <p class="font-body text-sm" style="color:rgba(245,241,232,.65);">Your WhatsApp message comes directly to the boutique.</p>
+        </div>
+        <div class="card p-6" style="background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.1);">
+          <h3 class="font-display text-xl font-bold mb-2" style="color:var(--ivory)">Clear Details</h3>
+          <p class="font-body text-sm" style="color:rgba(245,241,232,.65);">Photos, specifications and pricing are shown before you decide.</p>
+        </div>
+        <div class="card p-6" style="background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.1);">
+          <h3 class="font-display text-xl font-bold mb-2" style="color:var(--ivory)">Simple Ordering</h3>
+          <p class="font-body text-sm" style="color:rgba(245,241,232,.65);">Order one watch or build a cart in a few taps.</p>
+        </div>
+        <div class="card p-6" style="background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.1);">
+          <h3 class="font-display text-xl font-bold mb-2" style="color:var(--ivory)">No Pressure</h3>
+          <p class="font-body text-sm" style="color:rgba(245,241,232,.65);">Ask questions first. There is no obligation to buy.</p>
+        </div>
+        <div class="card p-6" style="background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.1);">
+          <h3 class="font-display text-xl font-bold mb-2" style="color:var(--ivory)">Kept Personal</h3>
+          <p class="font-body text-sm" style="color:rgba(245,241,232,.65);">A small boutique experience, handled individually.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="story" class="py-0 border-t reveal" style="border-color:var(--border);">
+    <div class="grid grid-cols-1 lg:grid-cols-2">
+      <div class="img-zoom relative" style="min-height:520px;">
+        <img src="assets/editorial-watch.svg" alt="AUVYRON watch detail" style="width:100%;height:100%;object-fit:cover;object-position:left center;position:absolute;inset:0;"/>
+      </div>
+      <div class="flex flex-col justify-center p-10 lg:p-16" style="background:var(--canvas);">
+        <p class="font-mono text-xs uppercase tracking-widest mb-3" style="color:var(--gold)">Editorial</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight mb-6" style="color:var(--ink)">More Than a Timepiece. A Statement of Elegance.</h2>
+        <p class="font-body text-base leading-relaxed mb-4" style="color:var(--charcoal)">
+          Discover timeless elegance and exceptional style with AUVYRON. Every piece in our collection is chosen personally, with attention to design and character. We keep the selection small and considered, so each watch feels like it belongs.
+        </p>
+        <p class="font-body text-base leading-relaxed" style="color:var(--charcoal)">
+          Our focus is simple: clear details, personal service and a smooth experience from your first message to your final choice.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 border-t reveal" style="border-color:var(--border); background:var(--canvas);">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="font-mono text-xs uppercase tracking-widest mb-2" style="color:var(--gold)">Why AUVYRON</p>
+      <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight mb-10" style="color:var(--ink)">Crafted for the Discerning</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="card p-6 reveal"><h3 class="font-display text-xl font-bold mb-2" style="color:var(--ink)">Carefully Curated Timepieces</h3><p class="font-body text-sm" style="color:var(--muted)">A hand-selected portfolio of exceptional watches.</p></div>
+        <div class="card p-6 reveal"><h3 class="font-display text-xl font-bold mb-2" style="color:var(--ink)">Premium Customer Experience</h3><p class="font-body text-sm" style="color:var(--muted)">Attentive, personalized service at every step.</p></div>
+        <div class="card p-6 reveal"><h3 class="font-display text-xl font-bold mb-2" style="color:var(--ink)">Serving UAE &amp; International Customers</h3><p class="font-body text-sm" style="color:var(--muted)">Based in the UAE, reaching collectors worldwide.</p></div>
+        <div class="card p-6 reveal"><h3 class="font-display text-xl font-bold mb-2" style="color:var(--ink)">Worldwide Delivery Where Supported</h3><p class="font-body text-sm" style="color:var(--muted)">Secure, insured delivery where available.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 border-t text-center reveal" style="border-color:var(--border); background:var(--canvas);">
+    <div class="max-w-3xl mx-auto px-6">
+      <h2 class="font-display text-4xl sm:text-6xl font-bold tracking-tight mb-6" style="color:var(--ink)">Find the Timepiece That Defines You.</h2>
+      <a href="#catalogue" class="btn-primary px-8 py-4 text-xs font-mono uppercase">Explore Collection</a>
+    </div>
+  </section>
+
+  <section id="contact" class="py-20 border-t reveal" style="border-color:var(--border); background:var(--charcoal); color:var(--ivory);">
+    <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-5 space-y-4">
+        <p class="font-mono text-xs uppercase tracking-widest" style="color:var(--gold)">Contact</p>
+        <h2 class="font-display text-4xl font-bold tracking-tight" style="color:var(--ivory)">Enquire about a timepiece.</h2>
+        <p class="font-body text-sm" style="color:rgba(245,241,232,.7);">Reach us directly on WhatsApp for availability, details and private viewings.</p>
+      </div>
+      <div class="lg:col-span-7">
+        <div class="card p-8 space-y-4" style="background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.1);">
+          <p class="font-mono text-xs" style="color:rgba(245,241,232,.7);">Use the WhatsApp button on any piece, or message us directly.</p>
+          <a id="waDirect" href="#" target="_blank" rel="noopener" class="btn-wa inline-flex items-center gap-2 px-6 py-3 text-xs font-mono uppercase">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.12 1.528 5.855L.057 23.428a.5.5 0 00.61.61l5.573-1.463A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.88 0-3.638-.503-5.15-1.378l-.37-.22-3.847 1.01 1.028-3.753-.24-.386A9.96 9.96 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-12 border-t" style="border-color:rgba(255,255,255,.1); background:#0B0B0B; color:var(--ivory);">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-8 font-mono text-xs uppercase tracking-wider" style="color:var(--muted)">
+      <div class="space-y-2">
+        <img src="assets/logo.png" alt="AUVYRON" style="height:56px; width:auto; display:block;"/>
+        <div style="color:var(--gold)">Where Every Second Defines Elegance.</div>
+        <div class="normal-case tracking-normal" style="color:var(--muted)">A curated destination for luxury timepieces and timeless sophistication.</div>
+      </div>
+      <nav class="flex flex-wrap items-center gap-6">
+        <a class="hover:opacity-70 transition-opacity" style="color:var(--ivory)" href="#catalogue">Collection</a>
+        <a class="hover:opacity-70 transition-opacity" style="color:var(--ivory)" href="#promise">Our Promise</a>
+        <a class="hover:opacity-70 transition-opacity" style="color:var(--ivory)" href="#story">About</a>
+        <a class="hover:opacity-70 transition-opacity" style="color:var(--ivory)" href="#contact">Contact</a>
+      </nav>
+      <div>© AUVYRON · Luxury Watch Boutique</div>
+    </div>
+  </footer>
+</main>
+
+<!-- Checkout overlay -->
+<div id="checkoutView" class="product-detail">
+  <div class="max-w-4xl mx-auto px-6 py-8">
+    <button onclick="closeCheckout()" class="font-mono text-xs mb-6" style="color:var(--muted)">← Back</button>
+    <h1 class="font-display text-4xl font-bold tracking-tight mb-6" style="color:var(--ink)">Checkout</h1>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+      <div class="space-y-4">
+        <p class="font-mono text-xs uppercase tracking-widest" style="color:var(--gold)">Delivery Destination</p>
+        <select id="coCountry" class="input w-full px-3 py-2 text-sm"></select>
+        <div id="coShippingInfo" class="font-mono text-xs" style="color:var(--muted)"></div>
+        <select id="coMethod" class="input w-full px-3 py-2 text-sm"></select>
+        <p class="font-mono text-xs uppercase tracking-widest mt-4" style="color:var(--gold)">Customer Details</p>
+        <input id="coName" class="input w-full px-3 py-2 text-sm" placeholder="Full Name *"/>
+        <div>
+          <label class="font-mono text-[10px] uppercase tracking-wider block mb-1" style="color:var(--muted)">Phone Number *</label>
+          <div class="flex gap-2">
+            <select id="coPhoneCode" class="input w-24 sm:w-28 px-2 py-2 text-sm"></select>
+            <input id="coPhone" class="input flex-1 min-w-0 px-3 py-2 text-sm" placeholder="Phone number *"/>
+          </div>
+        </div>
+        <div>
+          <label class="font-mono text-[10px] uppercase tracking-wider block mb-1" style="color:var(--muted)">WhatsApp Number (optional)</label>
+          <div class="flex gap-2">
+            <select id="coWhatsCode" class="input w-24 sm:w-28 px-2 py-2 text-sm"></select>
+            <input id="coWhatsApp" class="input flex-1 min-w-0 px-3 py-2 text-sm" placeholder="WhatsApp number"/>
+          </div>
+        </div>
+        <input id="coEmail" class="input w-full px-3 py-2 text-sm" placeholder="Email (optional)"/>
+        <p class="font-mono text-xs uppercase tracking-widest mt-2" style="color:var(--gold)">Delivery Address</p>
+        <input id="coCity" class="input w-full px-3 py-2 text-sm" placeholder="City *"/>
+        <input id="coState" class="input w-full px-3 py-2 text-sm" placeholder="State / Province / Region"/>
+        <textarea id="coAddress" class="input w-full px-3 py-2 text-sm" rows="2" placeholder="Full delivery address *"></textarea>
+        <input id="coPostal" class="input w-full px-3 py-2 text-sm" placeholder="Postal code"/>
+        <textarea id="coNotes" class="input w-full px-3 py-2 text-sm" rows="2" placeholder="Delivery instructions (optional)"></textarea>
+        <p id="coError" class="font-mono text-xs" style="color:#ba1a1a"></p>
+      </div>
+      <div class="space-y-4">
+        <p class="font-mono text-xs uppercase tracking-widest" style="color:var(--gold)">Order Summary</p>
+        <div id="coSummary" class="space-y-2"></div>
+        <div class="border-t pt-3 space-y-1" style="border-color:var(--border)">
+          <div class="flex justify-between font-mono text-xs"><span style="color:var(--muted)">Subtotal</span><span id="coSubtotal" style="color:var(--ink)"></span></div>
+          <div class="flex justify-between font-mono text-xs"><span style="color:var(--muted)">Delivery</span><span id="coShipping" style="color:var(--ink)"></span></div>
+          <div class="flex justify-between font-display text-lg font-bold"><span style="color:var(--ink)">Total</span><span id="coTotal" style="color:var(--gold)"></span></div>
+        </div>
+        <button id="placeOrderBtn" onclick="placeOrder()" class="btn-primary w-full py-3 text-xs font-mono uppercase">Place Order</button>
+        <p class="font-mono text-[11px]" style="color:var(--muted)">Order is saved first. Confirm via WhatsApp, then kindly pin your location in the chat for accurate delivery.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Order success overlay -->
+<div id="orderSuccessView" class="product-detail">
+  <div class="max-w-3xl mx-auto px-6 py-10">
+    <div class="text-center mb-8">
+      <p class="font-mono text-xs uppercase tracking-widest mb-2" style="color:var(--gold)">Order Confirmed</p>
+      <h1 class="font-display text-4xl font-bold tracking-tight" style="color:var(--ink)">Order Successfully Placed</h1>
+      <p id="osNumber" class="font-mono text-lg mt-3" style="color:var(--gold)"></p>
+    </div>
+    <div id="osDetails" class="space-y-4"></div>
+    <div class="mt-8 flex flex-wrap gap-3 justify-center">
+      <button id="osWaBtn" class="btn-wa px-6 py-3 text-xs font-mono uppercase flex items-center gap-2">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.12 1.528 5.855L.057 23.428a.5.5 0 00.61.61l5.573-1.463A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.88 0-3.638-.503-5.15-1.378l-.37-.22-3.847 1.01 1.028-3.753-.24-.386A9.96 9.96 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+        Confirm Order via WhatsApp
+      </button>
+      <button onclick="closeOrderSuccess()" class="btn-ghost px-6 py-3 text-xs font-mono uppercase">Back to Store</button>
+    </div>
+    <p class="font-mono text-[11px] mt-4 text-center" style="color:var(--muted)">WhatsApp opens with a pre-filled message. Press Send, then kindly pin your location in the chat. Your order is already saved.</p>
+  </div>
+</div>
+
+<!-- Admin Modal -->
+<div id="adminModal" class="modal-backdrop hide">
+  <div class="modal p-8 space-y-6">
+    <div class="flex items-center justify-between border-b pb-3" style="border-color:var(--border)">
+      <h2 class="font-display text-xl font-bold" style="color:var(--ink)">Admin Panel</h2>
+      <button id="closeAdmin" class="font-mono text-xs" style="color:var(--muted)">Close ✕</button>
+    </div>
+    <div id="loginView">
+      <p class="font-mono text-xs mb-3" style="color:var(--muted)">Owner access only. Enter your admin password.</p>
+      <input id="adminPass" type="password" autocomplete="current-password" class="input w-full px-3 py-2 text-sm" placeholder="Password"/>
+      <button id="loginBtn" class="btn-primary w-full mt-3 py-2.5 text-xs font-mono uppercase">Unlock</button>
+      <p id="loginHint" class="font-mono text-[10px] mt-2" style="color:var(--muted)"></p>
+    </div>
+    <div id="adminView" class="hide space-y-6">
+      <div class="admin-tabs border-b pb-3" style="border-color:var(--border)">
+        <button class="adminTab btn-ghost px-3 py-1.5 text-xs font-mono uppercase" data-tab="products">Products</button>
+        <button class="adminTab btn-ghost px-3 py-1.5 text-xs font-mono uppercase" data-tab="shipping">Delivery</button>
+        <button class="adminTab btn-ghost px-3 py-1.5 text-xs font-mono uppercase" data-tab="orders">Orders</button>
+        <button class="adminTab btn-ghost px-3 py-1.5 text-xs font-mono uppercase" data-tab="security">Security</button>
+      </div>
+
+      <div id="tabProducts" class="space-y-6">
+      <div class="p-3 border space-y-2" style="border-color:var(--border); background:var(--canvas-subtle)">
+        <p class="font-mono text-[11px] uppercase" style="color:var(--ink)">Live catalogue</p>
+        <p class="font-mono text-[10px]" style="color:var(--muted)">Add or edit a watch, then click <strong>Save Product</strong>. It publishes to Supabase immediately, and customers see it when they open or refresh the site. The backup download is optional.</p>
+        <button id="exportCatalogBtn" class="btn-gold px-4 py-2 text-xs font-mono uppercase">Download backup</button>
+      </div>
+      <div class="space-y-2">
+        <label class="font-mono text-[11px] uppercase" style="color:var(--muted)">WhatsApp number (with country code, no +)</label>
+        <div class="flex gap-2">
+          <input id="waNumber" class="input flex-1 min-w-0 px-3 py-2 text-sm" placeholder="971501234567"/>
+          <button id="saveWa" class="btn-primary px-4 py-2 text-xs font-mono uppercase shrink-0">Save</button>
+        </div>
+      </div>
+      <div class="border-t pt-4 space-y-3" style="border-color:var(--border)">
+        <h3 class="font-display text-lg font-bold" style="color:var(--ink)">Add / Edit Product</h3>
+        <p class="font-mono text-[11px]" style="color:var(--muted)">Upload photos → enter the name and price → Save. Colour options are optional.</p>
+
+        <div>
+          <label class="font-mono text-[11px] uppercase" style="color:var(--muted)">Product Photos</label>
+          <input id="pImages" type="file" accept="image/*" multiple class="text-xs w-full mt-1"/>
+          <div id="pImagePreview" class="flex gap-2 flex-wrap mt-2"></div>
+        </div>
+
+        <input id="pName" class="input w-full px-3 py-2 text-sm" placeholder="Product name *"/>
+        <input id="pPrice" class="input w-full px-3 py-2 text-sm" placeholder="Price * (e.g. AED 45,000)"/>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label class="font-mono text-[10px] uppercase tracking-wider block mb-1" style="color:var(--muted)">Discount off (%)</label>
+            <input id="pDiscount" type="number" min="0" max="100" step="0.1" class="input w-full px-3 py-2 text-sm" placeholder="e.g. 10"/>
+          </div>
+          <div>
+            <label class="font-mono text-[10px] uppercase tracking-wider block mb-1" style="color:var(--muted)">Delivery charge</label>
+            <input id="pDelivery" class="input w-full px-3 py-2 text-sm" placeholder="e.g. AED 50"/>
+          </div>
+        </div>
+        <p class="font-mono text-[10px]" style="color:var(--muted)">Discount applies to this product and all its colour options. Delivery is added to the order total.</p>
+        <textarea id="pDesc" class="input w-full px-3 py-2 text-sm" rows="2" placeholder="Description"></textarea>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input id="pBrand" class="input px-3 py-2 text-sm" placeholder="Brand (default AUVYRON)"/>
+          <input id="pColor" class="input px-3 py-2 text-sm" placeholder="Colour (default Standard)"/>
+        </div>
+        <input id="pSku" class="input w-full px-3 py-2 text-sm" placeholder="SKU / reference (optional)"/>
+        <textarea id="pSpecs" class="input w-full px-3 py-2 text-sm" rows="2" placeholder="Details / specs, one per line (optional)"></textarea>
+
+        <details id="advancedVariants" class="border-t pt-3" style="border-color:var(--border)">
+          <summary class="font-mono text-[11px] uppercase cursor-pointer" style="color:var(--muted)">Advanced: colour options (optional)</summary>
+          <p class="font-mono text-[10px] mt-2" style="color:var(--muted)">Only needed if the same watch comes in several colours. Upload a photo for each colour.</p>
+          <div id="variantEditor" class="space-y-4 mt-3"></div>
+          <button id="addVariantBtn" class="btn-ghost w-full py-2 text-xs font-mono uppercase mt-2">+ Add Colour</button>
+        </details>
+
+        <div class="flex gap-2">
+          <button id="saveProduct" class="btn-primary flex-1 py-2.5 text-xs font-mono uppercase">Save Product</button>
+          <button id="cancelProduct" class="btn-ghost px-4 py-2.5 text-xs font-mono uppercase">Cancel</button>
+        </div>
+      </div>
+      <div class="border-t pt-4" style="border-color:var(--border)">
+        <h3 class="font-display text-lg font-bold mb-3" style="color:var(--ink)">Your Products</h3>
+        <div id="adminProducts" class="space-y-2"></div>
+      </div>
+      </div>
+
+      <!-- Shipping tab -->
+      <div id="tabShipping" class="hide space-y-4">
+        <p class="font-mono text-xs uppercase tracking-widest" style="color:var(--gold)">Delivery Settings (default by country)</p>
+        <p class="font-mono text-[10px]" style="color:var(--muted)">Item delivery charges set on each product take priority. These defaults are used only when a product has no delivery charge.</p>
+        <select id="shipCountry" class="input w-full px-3 py-2 text-sm"></select>
+        <div id="shipForm" class="space-y-3"></div>
+        <button id="saveShipBtn" class="btn-primary w-full py-2.5 text-xs font-mono uppercase">Save Changes</button>
+        <p id="shipMsg" class="font-mono text-xs" style="color:var(--muted)"></p>
+      </div>
+
+      <!-- Orders tab -->
+      <div id="tabOrders" class="hide space-y-4">
+        <p class="font-mono text-xs uppercase tracking-widest" style="color:var(--gold)">Orders</p>
+        <div class="flex gap-2 flex-wrap">
+          <input id="orderSearch" class="input flex-1 px-3 py-2 text-sm" placeholder="Search order # / name / country"/>
+          <select id="orderStatusFilter" class="input px-3 py-2 text-sm"></select>
+        </div>
+        <div id="ordersList" class="space-y-2"></div>
+        <div id="orderDetail" class="border-t pt-4 space-y-2" style="border-color:var(--border)"></div>
+      </div>
+
+      <!-- Security tab -->
+      <div id="tabSecurity" class="hide space-y-3">
+        <p class="font-mono text-xs uppercase tracking-widest" style="color:var(--gold)">Admin Password</p>
+        <p id="securityNotice" class="font-mono text-[11px] hide" style="color:#8a6d3b; background:#f6efdf; border:1px solid #e3d3ae; padding:10px;">You are using the initial password. Change it below to protect owner access.</p>
+        <input id="curPass" type="password" autocomplete="current-password" class="input w-full px-3 py-2 text-sm" placeholder="Current password"/>
+        <input id="newPass" type="password" autocomplete="new-password" class="input w-full px-3 py-2 text-sm" placeholder="New password (at least 6 characters)"/>
+        <input id="confPass" type="password" autocomplete="new-password" class="input w-full px-3 py-2 text-sm" placeholder="Confirm new password"/>
+        <button id="savePassBtn" class="btn-primary w-full py-2.5 text-xs font-mono uppercase">Update Password</button>
+        <p id="passMsg" class="font-mono text-xs" style="color:var(--muted)"></p>
+        <p class="font-mono text-[10px]" style="color:var(--muted)">Owner access is protected by Supabase Authentication. Products, orders and settings are shared live with all customers. Changing the password here updates it on every device.</p>
+      </div>
+
+      <button id="logoutBtn" class="btn-ghost w-full py-2 text-xs font-mono uppercase">Lock</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="catalog.js"></script>
+<script>
+const PRODUCTS_KEY = 'auvyron_products_v2';
+const SETTINGS_KEY = 'auvyron_settings_v1';
+const CART_KEY = 'auvyron_cart_v1';
+const ADMIN_HASH_KEY = 'auvyron_admin_hash_v1';
+// SHA-256 of the initial password ("admin"). The owner should change it in Admin → Security.
+const DEFAULT_ADMIN_HASH = '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918';
+// Your WhatsApp Business number. International format, no + or spaces.
+const WHATSAPP_BUSINESS_NUMBER = "971569553910";
+
+// Supabase project: public URL + publishable key (safe to expose; RLS protects writes).
+const SUPABASE_URL = 'https://uoufyogckhabztivqbqu.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_EmIMsutb4t4RUIXul_SYbw_2TWqcxZZ';
+const ADMIN_EMAIL = 'admin@auvyron.store';
+const sb = (window.supabase && window.supabase.createClient)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
+let adminUnlocked = false;
+
+const COUNTRIES = [
+  { code:'UAE', name:'United Arab Emirates (UAE)', phone:'+971' },
+  { code:'SA', name:'Saudi Arabia', phone:'+966' },
+  { code:'QA', name:'Qatar', phone:'+974' },
+  { code:'OM', name:'Oman', phone:'+968' }
+];
+const ORDER_STATUSES = ['Pending','Processing','Ready for Shipment','Shipped','Delivered','Cancelled','Returned'];
+const PAYMENT_STATUSES = ['Unpaid','COD Pending','Paid','Refunded'];
+const WA_STATUSES = ['Confirmation Pending','Confirmed','Not Confirmed'];
+const ORDERS_KEY = 'auvyron_orders_v1';
+const ORDER_COUNTER_KEY = 'auvyron_order_counter';
+const CATALOG_VERSION_KEY = 'auvyron_catalog_version_v1';
+
+// Load the published catalog (catalog.js) into this browser. When its version changes,
+// returning visitors receive the new catalog automatically.
+function seedProducts() {
+  const pub = window.AUVYRON_CATALOG;
+  const pubProducts = pub && Array.isArray(pub.products) ? pub.products : (Array.isArray(pub) ? pub : null);
+  const pubVersion = pubProducts ? String((pub && !Array.isArray(pub) && pub.version) || JSON.stringify(pubProducts)) : '';
+  const stored = localStorage.getItem(PRODUCTS_KEY);
+  const storedVersion = localStorage.getItem(CATALOG_VERSION_KEY) || '';
+  // When Supabase is configured, it is the live catalog. catalog.js is only a first-paint seed.
+  if (sb && stored) return;
+  if (pubProducts && (!stored || (pubVersion && pubVersion !== storedVersion))) {
+    localStorage.setItem(PRODUCTS_KEY, JSON.stringify(pubProducts));
+    localStorage.setItem(CATALOG_VERSION_KEY, pubVersion);
+    return;
+  }
+  if (stored) return;
+  // Fallback demo if catalog.js is missing.
+  const demo = [{
+    id: 'p1', brand: 'AUVYRON', name: 'Luxury Chronograph', desc: 'A refined chronograph with exceptional finishing and timeless presence.', price: 'AED 45,000',
+    specs: ['41mm case', 'Automatic movement', 'Sapphire crystal', '100m water resistance'],
+    variants: [
+      { id:'v1', color:'Silver', code:'#C0C0C0', price:'AED 45,000', sku:'LC-SIL', stock:5, images:[
+        'assets/watch-silver.svg'
+      ], main:0 },
+      { id:'v2', color:'Black', code:'#0B0B0B', price:'AED 46,500', sku:'LC-BLK', stock:3, images:[
+        'assets/watch-black.svg'
+      ], main:0 },
+      { id:'v3', color:'Gold', code:'#C6A56B', price:'AED 48,000', sku:'LC-GLD', stock:2, images:[
+        'assets/watch-gold.svg'
+      ], main:0 }
+    ]
+  }];
+  localStorage.setItem(PRODUCTS_KEY, JSON.stringify(demo));
+  localStorage.setItem(CATALOG_VERSION_KEY, 'fallback-demo');
+}
+seedProducts();
+
+let products = JSON.parse(localStorage.getItem(PRODUCTS_KEY) || '[]');
+let settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+if (!settings.waNumber) settings.waNumber = WHATSAPP_BUSINESS_NUMBER;
+let cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+let orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+if (!settings.shipping) {
+  settings.shipping = {};
+  COUNTRIES.forEach(c => { settings.shipping[c.code] = { enabled:false, standardPrice:'', freeThreshold:'', deliveryTime:'', methods:[], cod:false, instructions:'', courier:'' }; });
+  saveSettings();
+}
+let editingProductId = null;
+let editingVariants = [];
+let simpleImages = [];
+let simpleVariantId = null;
+let simpleVariantCode = '#C6A56B';
+let currentProduct = null;
+let currentVariantIdx = 0;
+let currentImgIdx = 0;
+
+const $ = (id) => document.getElementById(id);
+const toast = (msg) => { const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); };
+function saveProducts(){
+  try {
+    localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
+    return true;
+  } catch (e) {
+    toast('Browser storage is full. Please use fewer or smaller photos.');
+    return false;
+  }
+}
+function saveSettings(){ localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
+function saveCart(){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateCartCount(); }
+
+function applyPublicSettings(){
+  if (waNumber()){
+    const link = $('waDirect');
+    if (link) link.href = `https://wa.me/${waNumber()}?text=${encodeURIComponent('Hi AUVYRON! I would like to enquire.')}`;
+  }
+  const waInput = $('waNumber');
+  if (waInput && adminUnlocked) waInput.value = settings.waNumber || WHATSAPP_BUSINESS_NUMBER;
+}
+async function publishSettings(){
+  if (!sb || !adminUnlocked) return false;
+  try {
+    const { error } = await sb.from('settings').upsert({ key:'main', value: settings, updated_at: new Date().toISOString() });
+    if (error) throw error;
+    return true;
+  } catch(e) {
+    console.warn('Settings publish failed', e);
+    return false;
+  }
+}
+async function publishProducts(){
+  if (!sb || !adminUnlocked) return false;
+  try {
+    const rows = products.map((p,i)=>({ id:p.id, sort_order:i, data:p, updated_at:new Date().toISOString() }));
+    if (rows.length){
+      const { error } = await sb.from('products').upsert(rows);
+      if (error) throw error;
+    }
+    return true;
+  } catch(e) {
+    console.warn('Product publish failed', e);
+    return false;
+  }
+}
+async function loadStoreFromSupabase(){
+  if (!sb) return;
+  try {
+    const [prodRes, setRes] = await Promise.all([
+      sb.from('products').select('data').order('sort_order', { ascending:true }),
+      sb.from('settings').select('value').eq('key','main').maybeSingle()
+    ]);
+    if (!prodRes.error && Array.isArray(prodRes.data)){
+      const remote = prodRes.data.map(r=>r.data).filter(Boolean);
+      products = remote;
+      localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
+    }
+    if (!setRes.error && setRes.data && setRes.data.value){
+      settings = Object.assign({}, settings, setRes.data.value);
+      if (!settings.shipping){
+        settings.shipping = {};
+        COUNTRIES.forEach(c => { settings.shipping[c.code] = { enabled:false, standardPrice:'', freeThreshold:'', deliveryTime:'', methods:[], cod:false, instructions:'', courier:'' }; });
+      }
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    }
+    applyPublicSettings();
+    renderGrid();
+    if (adminUnlocked) renderAdminProducts();
+  } catch(e) {
+    console.warn('Supabase load failed', e);
+  }
+}
+
+function escapeHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function cleanPhone(num){ return String(num||'').replace(/[^0-9]/g,''); }
+function parseMoney(value){
+  if (typeof value === 'number') return isFinite(value) ? value : 0;
+  return parseFloat(String(value == null ? '' : value).replace(/[^0-9.]/g,'')) || 0;
+}
+function currencyOf(value){
+  const m = String(value == null ? '' : value).match(/\b([A-Z]{2,3})\b/);
+  return m ? m[1] : 'AED';
+}
+function moneyText(amount, currency){
+  const n = Math.round((Number(amount) || 0) * 100) / 100;
+  return (currency || 'AED') + ' ' + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+function discountPercent(p){
+  const n = Number(p && p.discount);
+  return isFinite(n) ? Math.min(100, Math.max(0, n)) : 0;
+}
+function priceInfo(p, v){
+  const raw = String((v && v.price) || (p && p.price) || '').trim();
+  const currency = currencyOf(raw);
+  const base = parseMoney(raw);
+  const pct = discountPercent(p);
+  const final = Math.round(base * (100 - pct)) / 100;
+  return { raw, base, currency, pct, final, hasDiscount: pct > 0 && base > 0, finalText: moneyText(final, currency) };
+}
+function deliveryText(raw, fallbackCurrency){
+  const s = String(raw == null ? '' : raw).trim();
+  if (!s) return '';
+  if (/^[0-9][0-9.,]*$/.test(s)) return moneyText(parseMoney(s), fallbackCurrency || 'AED');
+  return s;
+}
+function productDelivery(p){
+  const s = String((p && p.delivery) || '').trim();
+  if (!s) return { text:'', amount:0, has:false };
+  return { text: deliveryText(s, currencyOf(p.price)), amount: parseMoney(s), has:true };
+}
+function cartDelivery(){
+  const items = cart.map(it=>{
+    const raw = String(it.delivery || '').trim();
+    return { raw, amount: parseMoney(raw), has: !!raw };
+  });
+  const withDelivery = items.filter(x=>x.has);
+  return {
+    any: withDelivery.length > 0,
+    all: cart.length > 0 && withDelivery.length === cart.length,
+    amount: withDelivery.reduce((sum,x)=>sum + x.amount, 0)
+  };
+}
+
+// Resize/compress a photo before storing it, so several photos fit in browser storage.
+function fileToCompressedDataUrl(file, maxDim = 1200, quality = 0.82){
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const w = Math.max(1, Math.round(img.width * scale));
+          const h = Math.max(1, Math.round(img.height * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        } catch (err) {
+          resolve(ev.target.result);
+        }
+      };
+      img.onerror = () => resolve(ev.target.result);
+      img.src = ev.target.result;
+    };
+    reader.onerror = () => resolve(null);
+    reader.readAsDataURL(file);
+  });
+}
+async function fileToStoredImage(file){
+  const dataUrl = await fileToCompressedDataUrl(file);
+  if (!dataUrl || !sb || !adminUnlocked) return dataUrl;
+  try {
+    const blob = await (await fetch(dataUrl)).blob();
+    const ext = blob.type === 'image/png' ? 'png' : 'jpg';
+    const path = `products/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+    const { error } = await sb.storage.from('product-images').upload(path, blob, { contentType: blob.type || 'image/jpeg', upsert: false });
+    if (error) throw error;
+    return sb.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+  } catch(e) {
+    console.warn('Photo upload failed; keeping a local copy instead.', e);
+    return dataUrl;
+  }
+}
+function waNumber(){ return cleanPhone(settings.waNumber || WHATSAPP_BUSINESS_NUMBER); }
+// Official WhatsApp click-to-chat link: https://wa.me/<number>?text=<url-encoded message>.
+function whatsAppUrl(message){
+  const num = waNumber();
+  if (!num) return '';
+  return `https://wa.me/${num}?text=${encodeURIComponent(message)}`;
+}
+function openWhatsApp(message){
+  const url = whatsAppUrl(message);
+  if (!url){
+    toast('WhatsApp number is not configured. Set it in Admin.');
+    return false;
+  }
+  // Mobile: open WhatsApp in the same tab (app/universal link).
+  // Desktop: open the same official link in a new tab, without a site-made interstitial.
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  if (isMobile){
+    window.location.href = url;
+  } else {
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  }
+  return true;
+}
+
+// Render collection grid
+function renderGrid(){
+  const grid = $('grid'); const empty = $('empty');
+  grid.innerHTML = '';
+  if (!products.length){ empty.classList.remove('hide'); $('count').textContent='0 pieces'; return; }
+  empty.classList.add('hide');
+  $('count').textContent = products.length + ' piece' + (products.length>1?'s':'');
+  products.forEach(p => {
+    const v = p.variants && p.variants[0];
+    const imgs = (v && v.images) || [];
+    const img = imgs[v ? (v.main||0) : 0] || imgs[0] || '';
+    const pr = priceInfo(p, v);
+    const el = document.createElement('article');
+    el.className = 'card overflow-hidden cursor-pointer img-zoom reveal';
+    el.onclick = () => openProduct(p.id);
+    el.innerHTML = `
+      <div class="aspect-[4/3] bg-canvas-subtle overflow-hidden relative">
+        ${img ? `<img class="watch-img" src="${img}" alt="${escapeHtml(p.name)}"/>` : `<div class="w-full h-full flex items-center justify-center font-mono text-xs" style="color:var(--muted)">No image</div>`}
+        ${pr.hasDiscount ? `<span class="sale-badge">-${escapeHtml(pr.pct)}%</span>` : ''}
+      </div>
+      <div class="p-5 space-y-2">
+        <p class="font-mono text-[10px] uppercase tracking-widest" style="color:var(--gold)">${escapeHtml(p.brand)}</p>
+        <h3 class="font-display text-xl font-bold tracking-tight" style="color:var(--ink)">${escapeHtml(p.name)}</h3>
+        <p class="font-mono text-sm font-bold" style="color:var(--gold)">${escapeHtml(pr.finalText)}${pr.hasDiscount ? `<span class="price-old">${escapeHtml(pr.raw)}</span>` : ''}</p>
+        <p class="font-body text-xs" style="color:var(--muted)">${(p.variants||[]).length>1 ? ((p.variants||[]).length + ' colour options') : escapeHtml((((p.variants||[])[0]||{}).color) || 'Standard')}</p>
+      </div>
+    `;
+    grid.appendChild(el);
+  });
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+}
+
+// Product detail
+function openProduct(id){
+  currentProduct = products.find(p=>p.id===id);
+  if(!currentProduct) return;
+  currentVariantIdx = 0;
+  currentImgIdx = 0;
+  renderProductDetail();
+  $('productDetail').classList.add('open');
+  document.body.classList.add('locked');
+}
+function closeProduct(){
+  $('productDetail').classList.remove('open');
+  document.body.classList.remove('locked');
+}
+function renderProductDetail(){
+  const p = currentProduct;
+  $('pdBrand').textContent = p.brand;
+  $('pdName').textContent = p.name;
+  $('pdDesc').textContent = p.desc;
+  const v = p.variants[currentVariantIdx];
+  const pr = priceInfo(p, v);
+  $('pdPrice').innerHTML = pr.hasDiscount
+    ? `<span>${escapeHtml(pr.finalText)}</span><span class="price-old">${escapeHtml(pr.raw)}</span><span class="font-mono" style="font-size:10px;letter-spacing:.08em;color:var(--ink);background:var(--gold);padding:2px 6px;margin-left:8px;vertical-align:middle;">SAVE ${escapeHtml(pr.pct)}%</span>`
+    : escapeHtml(pr.finalText);
+  const del = productDelivery(p);
+  $('pdDelivery').textContent = del.has ? `Delivery: ${del.text}` : 'Delivery: confirmed on WhatsApp';
+  $('pdColorName').textContent = v.color;
+  $('pdColourBlock').style.display = (p.variants||[]).length > 1 ? '' : 'none';
+  // variant info
+  let info = '';
+  if (v.sku) info += `SKU: ${v.sku}  `;
+  if (v.stock != null) info += `Stock: ${v.stock}`;
+  $('pdVariantInfo').textContent = info;
+  // swatches
+  const sw = $('pdSwatches'); sw.innerHTML='';
+  (p.variants||[]).forEach((vr,i)=>{
+    const b = document.createElement('button');
+    b.className = 'swatch' + (i===currentVariantIdx?' active':'');
+    b.style.background = vr.code || '#ccc';
+    b.title = vr.color;
+    b.onclick = ()=>{ currentVariantIdx=i; currentImgIdx=0; renderProductDetail(); };
+    sw.appendChild(b);
+  });
+  // gallery
+  renderGallery(v);
+  // specs
+  const sp = $('pdSpecs'); sp.innerHTML='';
+  if (p.specs && p.specs.length){
+    const ul = document.createElement('ul');
+    ul.className = 'font-mono text-xs space-y-1';
+    ul.style.color='var(--muted)';
+    p.specs.forEach(s=>{ const li=document.createElement('li'); li.textContent='· '+s; ul.appendChild(li); });
+    sp.appendChild(ul);
+  }
+  // add to cart
+  $('pdAddToCart').onclick = addToCart;
+}
+function renderGallery(v){
+  const imgs = v.images || [];
+  if (currentImgIdx >= imgs.length) currentImgIdx = 0;
+  const main = imgs[currentImgIdx] || '';
+  $('pdMain').src = main;
+  $('pdMain').alt = v.color;
+  const th = $('pdThumbs'); th.innerHTML='';
+  imgs.forEach((im,i)=>{
+    const t = document.createElement('img');
+    t.src = im; t.className = 'thumb' + (i===currentImgIdx?' active':'');
+    t.onclick = ()=>{ currentImgIdx=i; renderGallery(v); };
+    th.appendChild(t);
+  });
+}
+function currentImage(){ const v=currentProduct.variants[currentVariantIdx]; return (v.images||[])[currentImgIdx] || ''; }
+
+function openProductOrder(){
+  const p = currentProduct; if(!p) return;
+  const v = p.variants[currentVariantIdx];
+  const qty = Math.max(1, parseInt($('pdQty').value)||1);
+  const pr = priceInfo(p, v);
+  const subtotal = pr.final * qty;
+  const del = productDelivery(p);
+  const totalText = del.has ? moneyText(subtotal + del.amount, pr.currency) : moneyText(subtotal, pr.currency) + ' + delivery';
+  $('poSummary').innerHTML = `
+    <div>Store: AUVYRON</div>
+    <div>Product: ${escapeHtml(p.name)}</div>
+    <div>Product ID: ${escapeHtml(p.id)}</div>
+    <div>Colour: ${escapeHtml(v.color)}</div>
+    ${v.id?`<div>Variant ID: ${escapeHtml(v.id)}</div>`:''}
+    ${v.sku?`<div>SKU: ${escapeHtml(v.sku)}</div>`:''}
+    <div>Quantity: ${qty}</div>
+    ${pr.hasDiscount?`<div>Original price: ${escapeHtml(pr.raw)}</div><div>Discount: ${escapeHtml(pr.pct)}%</div>`:''}
+    <div>Unit price: ${escapeHtml(pr.finalText)}</div>
+    <div>Subtotal: ${escapeHtml(moneyText(subtotal, pr.currency))}</div>
+    <div>Delivery: ${escapeHtml(del.has ? del.text : 'To be confirmed on WhatsApp')}</div>
+    <div>Total: ${escapeHtml(totalText)}</div>
+  `;
+  // populate dropdowns
+  const csel = $('poCountry');
+  if (!csel.options.length){
+    COUNTRIES.forEach(c=>{ const o=document.createElement('option'); o.value=c.code; o.textContent=c.name; csel.appendChild(o); });
+  }
+  ['poPhoneCode','poWhatsCode'].forEach(id=>{
+    const sel = $(id);
+    if (!sel.options.length){
+      COUNTRIES.forEach(c=>{ const o=document.createElement('option'); o.value=c.phone; o.textContent=c.phone; sel.appendChild(o); });
+    }
+    const c = countryByCode(csel.value);
+    if (c) sel.value = c.phone;
+  });
+  csel.onchange = ()=>{
+    const c = countryByCode(csel.value);
+    if (c){ $('poPhoneCode').value = c.phone; $('poWhatsCode').value = c.phone; }
+  };
+  $('productOrderModal').classList.remove('hide');
+}
+function closeProductOrder(){ $('productOrderModal').classList.add('hide'); }
+function placeProductOrder(){
+  if (orderInProgress) return;
+  const name = $('poName').value.trim();
+  const phone = $('poPhone').value.trim();
+  const whatsapp = $('poWhatsApp').value.trim();
+  if (!name || !phone){ toast('Please enter your name and phone number'); return; }
+  orderInProgress = true;
+
+  const code = $('poCountry').value;
+  const cfg = settings.shipping[code] || {};
+  const city = $('poCity').value.trim();
+  const address = $('poAddress').value.trim();
+  const notes = $('poNotes').value.trim();
+  const p = currentProduct;
+  const v = p.variants[currentVariantIdx] || p.variants[0];
+  const qty = Math.max(1, parseInt($('pdQty').value)||1);
+  const pr = priceInfo(p, v);
+  const unit = pr.finalText;
+  const subtotal = pr.final * qty;
+  const currency = pr.currency;
+  const money = n => moneyText(n, currency);
+  const pd = productDelivery(p);
+
+  // Item delivery charge takes priority. Otherwise use the optional country shipping setting.
+  let shippingText = pd.has ? pd.text : 'To be confirmed on WhatsApp';
+  let shippingAmount = pd.has ? pd.amount : 0;
+  if (!pd.has && cfg.enabled){
+    const sp = parseFloat(String(cfg.standardPrice||'').replace(/[^0-9.]/g,'')) || 0;
+    const ft = parseFloat(String(cfg.freeThreshold||'').replace(/[^0-9.]/g,'')) || 0;
+    shippingAmount = (ft>0 && subtotal>=ft) ? 0 : sp;
+    shippingText = shippingAmount === 0 ? 'Free' : money(shippingAmount);
+  }
+  const total = subtotal + shippingAmount;
+  const phoneFull = $('poPhoneCode').value + phone;
+  const whatsappFull = whatsapp ? ($('poWhatsCode').value + whatsapp) : phoneFull;
+
+  const now = new Date();
+  let counter = parseInt(localStorage.getItem(ORDER_COUNTER_KEY)||'0')+1;
+  localStorage.setItem(ORDER_COUNTER_KEY, String(counter));
+  const orderNumber = 'AUV-' + now.getFullYear() + '-' + String(counter).padStart(6,'0');
+  const image = (v.images||[])[v.main||0] || (v.images||[])[0] || '';
+  const order = {
+    id: 'o_'+Date.now(),
+    orderNumber,
+    customer: { name, phone: phoneFull, whatsapp: whatsappFull, email:'', address, city, state:'', postal:'', instructions: notes },
+    country: countryByCode(code)?.name || code,
+    countryCode: code,
+    items: [{ productId:p.id, productName:p.name, variantId:v.id, color:v.color, sku:v.sku, image, unitPrice:unit, originalUnitPrice:pr.raw, discountPct:pr.pct, delivery: pd.has ? pd.text : '', qty, itemTotal:subtotal }],
+    subtotal: money(subtotal),
+    shipping: shippingText,
+    total: money(total),
+    currency,
+    shippingMethod: (cfg.methods&&cfg.methods[0]) || 'To be confirmed',
+    paymentMethod: 'WhatsApp / COD',
+    paymentStatus: 'Unpaid',
+    status: 'Pending',
+    waStatus: 'Confirmation Pending',
+    createdAt: now.toISOString(),
+    updatedAt: now.toISOString()
+  };
+  orders.push(order);
+  localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+
+  const msg = [
+    'NEW ORDER - AUVYRON',
+    `Order: ${orderNumber}`,
+    `Date: ${now.toLocaleString()}`,
+    '',
+    'CUSTOMER',
+    `Name: ${name}`,
+    `Phone: ${phoneFull}`,
+    `WhatsApp: ${whatsappFull}${whatsapp ? '' : ' (same as phone)'}`,
+    `Country: ${order.country}`,
+    `City: ${city || 'Not provided'}`,
+    `Address: ${address || 'Not provided'}`,
+    `Notes: ${notes || 'None'}`,
+    '',
+    'LOCATION PIN',
+    'Kindly pin your location in this WhatsApp chat so we can deliver your order accurately.',
+    '',
+    'ITEM',
+    `Product: ${p.name}`,
+    `Product ID: ${p.id}`,
+    `Colour: ${v.color || 'Standard'}`,
+    `Variant ID: ${v.id || 'n/a'}`,
+    `SKU: ${v.sku || 'n/a'}`,
+    `Quantity: ${qty}`,
+    ...(pr.hasDiscount ? [`Original price: ${pr.raw}`, `Discount: ${pr.pct}%`] : []),
+    `Unit price: ${unit}`,
+    `Subtotal: ${money(subtotal)}`,
+    `Delivery: ${shippingText}`,
+    `Total: ${money(total)}`,
+    '',
+    `Page: ${window.location.href}`
+  ].join('\n');
+
+  const opened = openWhatsApp(msg);
+  orderInProgress = false;
+  if (opened){
+    closeProductOrder();
+    closeProduct();
+    toast('WhatsApp opened - press Send to send your order.');
+  }
+}
+function prevImg(){ const v=currentProduct.variants[currentVariantIdx]; currentImgIdx = (currentImgIdx-1+ (v.images||[]).length) % (v.images||[]).length; renderGallery(v); }
+function nextImg(){ const v=currentProduct.variants[currentVariantIdx]; currentImgIdx = (currentImgIdx+1) % (v.images||[]).length; renderGallery(v); }
+
+// Lightbox
+function openLightbox(src){ if(!src) return; $('lbImg').src=src; $('lightbox').classList.remove('hide'); }
+function closeLightbox(){ $('lightbox').classList.add('hide'); }
+
+// Cart
+function addToCart(){
+  const p = currentProduct;
+  const v = p.variants[currentVariantIdx];
+  const qty = Math.max(1, parseInt($('pdQty').value)||1);
+  const key = p.id + '::' + v.id;
+  const existing = cart.find(c=>c.key===key);
+  const pr = priceInfo(p, v);
+  const pd = productDelivery(p);
+  if (existing) existing.qty += qty;
+  else cart.push({ key, productId:p.id, productName:p.name, variantId:v.id, color:v.color, image:(v.images||[])[v.main||0] || (v.images||[])[0], price:pr.finalText, originalPrice:pr.raw, discountPct:pr.pct, delivery: pd.has ? pd.text : '', qty, sku:v.sku });
+  saveCart();
+  toast('Added to cart');
+  closeProduct();
+}
+function updateCartCount(){ $('cartCount').textContent = cart.reduce((a,c)=>a+c.qty,0); }
+function openCart(){ $('cartDrawer').classList.add('open'); $('overlay').classList.add('open'); document.body.classList.add('locked'); renderCart(); }
+function closeCart(){ $('cartDrawer').classList.remove('open'); $('overlay').classList.remove('open'); document.body.classList.remove('locked'); }
+$('cartToggle').addEventListener('click', openCart);
+function renderCart(){
+  const c = $('cartItems'); c.innerHTML='';
+  const note = $('cartDeliveryNote');
+  if (!cart.length){
+    c.innerHTML='<p class="font-mono text-xs" style="color:var(--muted)">Your cart is empty.</p>';
+    $('cartSubtotal').textContent='0';
+    $('cartDelivery').textContent='At checkout';
+    $('cartTotal').textContent='0';
+    note.textContent='';
+    return;
+  }
+  let subtotal = 0;
+  let currency = 'AED';
+  cart.forEach((item,idx)=>{
+    const n = parseMoney(item.price);
+    if (item.price) currency = currencyOf(item.price);
+    subtotal += n * item.qty;
+    const row = document.createElement('div');
+    row.className = 'flex gap-3 border-b pb-3';
+    row.style.borderColor='var(--border)';
+    row.innerHTML = `
+      <div class="w-16 h-16 bg-canvas-subtle overflow-hidden flex-shrink-0"><img src="${item.image}" class="w-full h-full object-cover"/></div>
+      <div class="flex-1 min-w-0">
+        <div class="font-display text-sm font-bold" style="color:var(--ink)">${escapeHtml(item.productName)}</div>
+        <div class="font-mono text-[11px]" style="color:var(--muted)">${escapeHtml(item.color)} · <span style="color:var(--ink)">${escapeHtml(item.price)}</span>${Number(item.discountPct)>0 ? `<span class="price-old" style="font-size:10px">${escapeHtml(item.originalPrice||'')}</span>` : ''}</div>
+        <div class="flex items-center gap-2 mt-1">
+          <button onclick="changeQty(${idx},-1)" class="font-mono text-xs px-2">-</button>
+          <span class="font-mono text-xs">${item.qty}</span>
+          <button onclick="changeQty(${idx},1)" class="font-mono text-xs px-2">+</button>
+          <button onclick="removeItem(${idx})" class="font-mono text-[11px] ml-auto" style="color:#ba1a1a">Remove</button>
+        </div>
+      </div>
+    `;
+    c.appendChild(row);
+  });
+  const del = cartDelivery();
+  $('cartSubtotal').textContent = moneyText(subtotal, currency);
+  if (del.any && del.all){
+    $('cartDelivery').textContent = del.amount === 0 ? 'Free' : moneyText(del.amount, currency);
+    $('cartTotal').textContent = moneyText(subtotal + del.amount, currency);
+    note.textContent = 'Delivery is calculated from each item.';
+  } else if (del.any){
+    $('cartDelivery').textContent = 'TBC for some items';
+    $('cartTotal').textContent = moneyText(subtotal + del.amount, currency);
+    note.textContent = 'Some items need delivery confirmation on WhatsApp.';
+  } else {
+    $('cartDelivery').textContent = 'At checkout';
+    $('cartTotal').textContent = moneyText(subtotal, currency);
+    note.textContent = 'Delivery will be confirmed on WhatsApp before dispatch.';
+  }
+}
+function changeQty(idx,delta){ cart[idx].qty = Math.max(1, cart[idx].qty+delta); saveCart(); renderCart(); }
+function removeItem(idx){ cart.splice(idx,1); saveCart(); renderCart(); }
+
+// Admin products
+function renderAdminProducts(){
+  const list = $('adminProducts'); list.innerHTML='';
+  products.forEach(p=>{
+    const row = document.createElement('div');
+    row.className = 'flex items-center gap-3 p-2 border';
+    row.style.borderColor='var(--border)';
+    const img = (p.variants&&p.variants[0]) ? ((p.variants[0].images||[])[p.variants[0].main||0]) : '';
+    row.innerHTML = `
+      <div class="w-12 h-12 bg-canvas-subtle overflow-hidden flex-shrink-0">${img?`<img src="${img}" class="w-full h-full object-cover"/>`:''}</div>
+      <div class="flex-1 min-w-0">
+        <div class="font-display text-sm font-bold truncate" style="color:var(--ink)">${escapeHtml(p.name)}</div>
+        <div class="font-mono text-[11px]" style="color:var(--muted)">${escapeHtml(p.brand)} · ${(p.variants||[]).length===1 ? '1 colour' : ((p.variants||[]).length + ' colours')}${Number(p.discount)>0 ? ` · ${escapeHtml(p.discount)}% off` : ''}</div>
+        <div class="font-mono text-[10px]" style="color:var(--muted)">${p.delivery ? 'Delivery: ' + escapeHtml(p.delivery) : 'Delivery: not set'}</div>
+      </div>
+      <button data-id="${p.id}" class="editProd font-mono text-[11px] px-2 py-1" style="color:var(--gold)">Edit</button>
+      <button data-id="${p.id}" class="delProd font-mono text-[11px] px-2 py-1" style="color:#ba1a1a">Del</button>
+    `;
+    list.appendChild(row);
+  });
+  list.querySelectorAll('.editProd').forEach(b=>b.addEventListener('click',()=>editProduct(b.dataset.id)));
+  list.querySelectorAll('.delProd').forEach(b=>b.addEventListener('click',()=>deleteProduct(b.dataset.id)));
+}
+
+function exportCatalog(){
+  const payload = { version: new Date().toISOString(), products };
+  const content = '// Published catalog for AUVYRON.\n// Backup export. Live changes are saved in Supabase automatically.\nwindow.AUVYRON_CATALOG = ' + JSON.stringify(payload, null, 2) + ';\n';
+  const blob = new Blob([content], {type:'text/javascript;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'catalog.js';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  toast('Catalog backup downloaded');
+}
+function editProduct(id){
+  const p = products.find(x=>x.id===id); if(!p) return;
+  editingProductId = id;
+  $('pBrand').value = p.brand || '';
+  $('pName').value = p.name || '';
+  $('pPrice').value = p.price || '';
+  $('pDiscount').value = (p.discount != null && Number(p.discount) > 0) ? p.discount : '';
+  $('pDelivery').value = p.delivery || '';
+  $('pDesc').value = p.desc || '';
+  $('pSpecs').value = (p.specs||[]).join('\n');
+  const vars = p.variants || [];
+  const base = vars[0] || {};
+  simpleImages = (base.images||[]).slice();
+  if (vars.length <= 1) {
+    // Simple mode: one watch, one set of photos.
+    editingVariants = [];
+    simpleVariantId = base.id || null;
+    simpleVariantCode = base.code || '#C6A56B';
+    $('pColor').value = (base.color && base.color !== 'Standard') ? base.color : '';
+    $('pSku').value = base.sku || '';
+    $('advancedVariants').open = false;
+  } else {
+    // This product already has several colours.
+    editingVariants = JSON.parse(JSON.stringify(vars));
+    simpleVariantId = null;
+    simpleVariantCode = '#C6A56B';
+    $('pColor').value = '';
+    $('pSku').value = '';
+    $('advancedVariants').open = true;
+  }
+  renderSimpleImages();
+  renderVariantEditor();
+}
+async function deleteProduct(id){
+  if(!confirm('Delete this product?')) return;
+  products = products.filter(x=>x.id!==id); saveProducts(); renderGrid(); renderAdminProducts(); toast('Deleted');
+  if (sb && adminUnlocked){
+    const { error } = await sb.from('products').delete().eq('id', id);
+    if (error){ console.warn('Could not delete online', error); toast('Deleted here, but online delete failed.'); }
+  }
+}
+function resetProductForm(){
+  editingProductId=null; editingVariants=[]; simpleImages=[]; simpleVariantId=null; simpleVariantCode='#C6A56B';
+  ['pBrand','pName','pPrice','pDiscount','pDelivery','pDesc','pSpecs','pColor','pSku'].forEach(id=>$(id).value='');
+  $('pImages').value='';
+  if ($('advancedVariants')) $('advancedVariants').open = false;
+  renderSimpleImages();
+  renderVariantEditor();
+}
+
+// Simple photo picker
+function renderSimpleImages(){
+  const c = $('pImagePreview'); if(!c) return;
+  c.innerHTML = '';
+  if (!simpleImages.length){
+    c.innerHTML = '<p class="font-mono text-[10px]" style="color:var(--muted)">No photo yet. The first photo becomes the main product image.</p>';
+    return;
+  }
+  simpleImages.forEach((im, idx)=>{
+    const wrap = document.createElement('div');
+    wrap.style.position = 'relative';
+    const image = document.createElement('img');
+    image.src = im;
+    image.style.width = '56px'; image.style.height = '56px'; image.style.objectFit = 'cover';
+    image.style.border = idx === 0 ? '2px solid #C6A56B' : '1px solid #D9D2C3';
+    image.style.cursor = 'pointer';
+    image.title = 'Click to make this the main photo';
+    image.onclick = ()=>{ const moved = simpleImages.splice(idx,1)[0]; simpleImages.unshift(moved); renderSimpleImages(); };
+    const rm = document.createElement('button');
+    rm.type = 'button'; rm.textContent = '×';
+    rm.style.cssText = 'position:absolute;top:-5px;right:-5px;background:#ba1a1a;color:#fff;border-radius:50%;width:17px;height:17px;font-size:11px;line-height:17px;';
+    rm.onclick = ()=>{ simpleImages.splice(idx,1); renderSimpleImages(); };
+    wrap.appendChild(image); wrap.appendChild(rm);
+    c.appendChild(wrap);
+  });
+}
+$('pImages').addEventListener('change', e=>{
+  const files = Array.from(e.target.files || []);
+  if (!files.length) return;
+  Promise.all(files.map(f => fileToStoredImage(f))).then(imgs => {
+    simpleImages = simpleImages.concat(imgs.filter(Boolean));
+    renderSimpleImages();
+    e.target.value = '';
+  });
+});
+
+// Variant editor
+function renderVariantEditor(){
+  const c = $('variantEditor'); c.innerHTML='';
+  editingVariants.forEach((v,idx)=>{
+    const box = document.createElement('div');
+    box.className = 'border p-3 space-y-2';
+    box.style.borderColor='var(--border)';
+    box.innerHTML = `
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-[11px] uppercase" style="color:var(--muted)">Variant ${idx+1}</span>
+        <button data-idx="${idx}" class="removeVariant font-mono text-[11px]" style="color:#ba1a1a">Remove</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <input class="input px-2 py-1 text-xs" placeholder="Colour name" value="${escapeHtml(v.color)}" data-field="color" data-idx="${idx}"/>
+        <input class="input px-2 py-1 text-xs" placeholder="Colour code (#hex)" value="${escapeHtml(v.code)}" data-field="code" data-idx="${idx}"/>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <input class="input px-2 py-1 text-xs" placeholder="Price (optional)" value="${escapeHtml(v.price)}" data-field="price" data-idx="${idx}"/>
+        <input class="input px-2 py-1 text-xs" placeholder="SKU (optional)" value="${escapeHtml(v.sku)}" data-field="sku" data-idx="${idx}"/>
+      </div>
+      <input class="input px-2 py-1 text-xs" placeholder="Stock" value="${v.stock!=null?v.stock:''}" data-field="stock" data-idx="${idx}"/>
+      <div>
+        <label class="font-mono text-[10px] uppercase" style="color:var(--muted)">Images (select multiple)</label>
+        <input type="file" accept="image/*" multiple class="text-xs imgInput" data-idx="${idx}"/>
+        <div class="flex gap-1 flex-wrap mt-1 imgThumbs" data-idx="${idx}"></div>
+      </div>
+    `;
+    c.appendChild(box);
+  });
+  // bind field changes
+  c.querySelectorAll('input[data-field]').forEach(inp=>{
+    inp.addEventListener('input', e=>{
+      const i = parseInt(e.target.dataset.idx);
+      const f = e.target.dataset.field;
+      let val = e.target.value;
+      if (f==='stock') val = val===''?null:parseInt(val);
+      editingVariants[i][f] = val;
+    });
+  });
+  // bind remove
+  c.querySelectorAll('.removeVariant').forEach(b=>b.addEventListener('click', e=>{
+    const i = parseInt(e.target.dataset.idx);
+    editingVariants.splice(i,1); renderVariantEditor();
+  }));
+  // bind image inputs
+  c.querySelectorAll('.imgInput').forEach(inp=>{
+    inp.addEventListener('change', e=>{
+      const i = parseInt(e.target.dataset.idx);
+      const files = Array.from(e.target.files);
+      if(!files.length) return;
+      const readers = files.map(f => fileToStoredImage(f));
+      Promise.all(readers).then(imgs=>{
+        editingVariants[i].images = (editingVariants[i].images||[]).concat(imgs.filter(Boolean));
+        if (editingVariants[i].main == null) editingVariants[i].main = 0;
+        renderVariantEditor();
+      });
+    });
+  });
+  // render thumbs with remove
+  c.querySelectorAll('.imgThumbs').forEach(th=>{
+    const i = parseInt(th.dataset.idx);
+    const v = editingVariants[i];
+    (v.images||[]).forEach((im,ii)=>{
+      const wrap = document.createElement('div');
+      wrap.style.position='relative';
+      const image = document.createElement('img');
+      image.src=im; image.style.width='48px'; image.style.height='48px'; image.style.objectFit='cover'; image.style.border = (ii===(v.main||0))?'2px solid #C6A56B':'1px solid #D9D2C3';
+      image.style.cursor='pointer';
+      image.title = 'Click to set as main';
+      image.onclick = ()=>{ editingVariants[i].main = ii; renderVariantEditor(); };
+      const rm = document.createElement('button');
+      rm.textContent='×'; rm.style.position='absolute'; rm.style.top='-4px'; rm.style.right='-4px'; rm.style.background='#ba1a1a'; rm.style.color='#fff'; rm.style.borderRadius='50%'; rm.style.width='16px'; rm.style.height='16px'; rm.style.fontSize='10px'; rm.style.lineHeight='16px';
+      rm.onclick = ()=>{ editingVariants[i].images.splice(ii,1); if(editingVariants[i].main>=editingVariants[i].images.length) editingVariants[i].main=0; renderVariantEditor(); };
+      wrap.appendChild(image); wrap.appendChild(rm);
+      th.appendChild(wrap);
+    });
+  });
+}
+$('addVariantBtn').addEventListener('click', ()=>{
+  if (!editingVariants.length){
+    // Keep the current simple entry as the first colour before adding another.
+    editingVariants.push({
+      id: simpleVariantId || ('v_'+Date.now()),
+      color: $('pColor').value.trim() || 'Standard',
+      code: simpleVariantCode || '#C6A56B',
+      price: $('pPrice').value.trim(),
+      sku: $('pSku').value.trim(),
+      stock: null,
+      images: simpleImages.slice(),
+      main: 0
+    });
+  }
+  editingVariants.push({ id:'v_'+Date.now(), color:'', code:'#000000', price:'', sku:'', stock:null, images:[], main:0 });
+  renderVariantEditor();
+});
+
+$('saveProduct').addEventListener('click', async ()=>{
+  const name = $('pName').value.trim();
+  const price = $('pPrice').value.trim();
+  const discountRaw = parseFloat($('pDiscount').value);
+  const discount = isFinite(discountRaw) ? Math.min(100, Math.max(0, discountRaw)) : 0;
+  const delivery = $('pDelivery').value.trim();
+  if(!name){ toast('Product name required'); return; }
+  if(!price){ toast('Price required'); return; }
+
+  let variants;
+  if (editingVariants.length){
+    variants = editingVariants.map((v,i)=>({
+      ...v,
+      id: v.id || ('v_'+Date.now()+'_'+i),
+      images: (v.images && v.images.length) ? v.images : simpleImages.slice(),
+      main: v.main || 0
+    }));
+  } else {
+    variants = [{
+      id: simpleVariantId || ('v_'+Date.now()),
+      color: $('pColor').value.trim() || 'Standard',
+      code: simpleVariantCode || '#C6A56B',
+      price,
+      sku: $('pSku').value.trim(),
+      stock: null,
+      images: simpleImages.slice(),
+      main: 0
+    }];
+  }
+
+  const p = {
+    id: editingProductId || ('p_'+Date.now()),
+    brand: $('pBrand').value.trim() || 'AUVYRON',
+    name, price, discount, delivery,
+    desc: $('pDesc').value.trim(),
+    specs: $('pSpecs').value.split('\n').map(s=>s.trim()).filter(Boolean),
+    variants
+  };
+  if (editingProductId){ const i = products.findIndex(x=>x.id===editingProductId); products[i]=p; toast('Product updated'); }
+  else { products.unshift(p); toast('Product added'); }
+  if (!saveProducts()){
+    products = JSON.parse(localStorage.getItem(PRODUCTS_KEY)||'[]');
+    renderGrid(); renderAdminProducts();
+    return;
+  }
+  renderGrid(); renderAdminProducts(); resetProductForm();
+  if (sb){
+    const published = await publishProducts();
+    if (published) toast('Published — customers see it now');
+    else toast('Saved here, but publishing failed. Check your connection.');
+  }
+});
+$('cancelProduct').addEventListener('click', resetProductForm);
+$('exportCatalogBtn').addEventListener('click', exportCatalog);
+
+// Admin access (hidden from customers)
+async function sha256(text){
+  if (window.crypto && window.crypto.subtle && window.TextEncoder){
+    try {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    } catch (e) {}
+  }
+  let h = 0x811c9dc5;
+  for (let i=0;i<text.length;i++){ h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return 'fnv-' + h.toString(16).padStart(8,'0');
+}
+function adminHash(){ return localStorage.getItem(ADMIN_HASH_KEY) || DEFAULT_ADMIN_HASH; }
+function isDefaultAdminPassword(pass){ return adminHash() === DEFAULT_ADMIN_HASH && pass === 'admin'; }
+function updateSecurityNotice(){
+  const el = $('securityNotice'); if (!el) return;
+  if (sb){
+    el.classList.toggle('hide', !adminUnlocked);
+    el.textContent = adminUnlocked ? 'Owner access is active. Products, orders and settings are saved live in Supabase.' : '';
+    return;
+  }
+  el.classList.toggle('hide', adminHash() !== DEFAULT_ADMIN_HASH);
+}
+function showAdminPanel(){
+  $('adminPass').value = '';
+  $('loginView').classList.add('hide');
+  $('adminView').classList.remove('hide');
+  $('waNumber').value = settings.waNumber || WHATSAPP_BUSINESS_NUMBER;
+  $('passMsg').textContent = '';
+  updateSecurityNotice();
+  renderAdminProducts();
+}
+async function openAdminLogin(){
+  $('adminModal').classList.remove('hide');
+  $('adminPass').value = '';
+  $('loginHint').textContent = '';
+  if (sb){
+    try {
+      const { data } = await sb.auth.getSession();
+      if (data && data.session){
+        adminUnlocked = true;
+        showAdminPanel();
+        return;
+      }
+    } catch(e) {}
+  }
+  $('loginView').classList.remove('hide');
+  $('adminView').classList.add('hide');
+  setTimeout(()=>{ try { $('adminPass').focus(); } catch(e){} }, 80);
+}
+async function unlockAdmin(){
+  const pass = $('adminPass').value;
+  const hint = $('loginHint');
+  hint.textContent = '';
+  if (!pass){ hint.textContent = 'Enter your password.'; return; }
+  $('loginBtn').disabled = true;
+  if (sb){
+    try {
+      const { error } = await sb.auth.signInWithPassword({ email: ADMIN_EMAIL, password: pass });
+      if (error){
+        hint.textContent = 'Wrong password.';
+        $('adminPass').select();
+        return;
+      }
+      adminUnlocked = true;
+      showAdminPanel();
+      loadStoreFromSupabase();
+    } catch(e) {
+      hint.textContent = 'Could not sign in. Check your connection.';
+    } finally {
+      $('loginBtn').disabled = false;
+    }
+    return;
+  }
+  const hash = await sha256(pass);
+  $('loginBtn').disabled = false;
+  if (hash === adminHash() || isDefaultAdminPassword(pass)){
+    adminUnlocked = true;
+    showAdminPanel();
+  } else {
+    hint.textContent = 'Wrong password.';
+    $('adminPass').select();
+  }
+}
+async function changeAdminPassword(){
+  const msg = $('passMsg');
+  const cur = $('curPass').value;
+  const next = $('newPass').value;
+  const confirm = $('confPass').value;
+  msg.style.color = '#ba1a1a';
+  if (!cur || !next){ msg.textContent = 'Fill in your current and new password.'; return; }
+  if (next.length < 6){ msg.textContent = 'Use at least 6 characters.'; return; }
+  if (next !== confirm){ msg.textContent = 'New passwords do not match.'; return; }
+  if (sb){
+    try {
+      const { error: reauth } = await sb.auth.signInWithPassword({ email: ADMIN_EMAIL, password: cur });
+      if (reauth){ msg.textContent = 'Current password is incorrect.'; return; }
+      const { error } = await sb.auth.updateUser({ password: next });
+      if (error){ msg.textContent = error.message || 'Could not update password.'; return; }
+      $('curPass').value = ''; $('newPass').value = ''; $('confPass').value = '';
+      msg.style.color = 'var(--gold)'; msg.textContent = 'Password updated.';
+      toast('Admin password updated');
+    } catch(e) {
+      msg.textContent = 'Could not update password. Check your connection.';
+    }
+    return;
+  }
+  const curHash = await sha256(cur);
+  if (curHash !== adminHash() && !isDefaultAdminPassword(cur)){ msg.textContent = 'Current password is incorrect.'; return; }
+  localStorage.setItem(ADMIN_HASH_KEY, await sha256(next));
+  $('curPass').value = ''; $('newPass').value = ''; $('confPass').value = '';
+  msg.style.color = 'var(--gold)'; msg.textContent = 'Password updated.';
+  updateSecurityNotice();
+  toast('Admin password updated');
+}
+$('closeAdmin').addEventListener('click', ()=>{ $('adminModal').classList.add('hide'); $('adminPass').value=''; resetProductForm(); });
+$('loginBtn').addEventListener('click', unlockAdmin);
+$('adminPass').addEventListener('keydown', e=>{ if (e.key === 'Enter') unlockAdmin(); });
+$('savePassBtn').addEventListener('click', changeAdminPassword);
+$('confPass').addEventListener('keydown', e=>{ if (e.key === 'Enter') changeAdminPassword(); });
+$('logoutBtn').addEventListener('click', async ()=>{
+  if (sb){ try { await sb.auth.signOut(); } catch(e){} }
+  adminUnlocked = false;
+  $('adminView').classList.add('hide'); $('loginView').classList.remove('hide'); $('adminPass').value='';
+  $('loginHint').textContent='';
+});
+// Secret owner access: Ctrl+Alt+A, ?admin=1 / #admin, or triple-tap the AUVYRON logo.
+document.addEventListener('keydown', e=>{
+  if ((e.ctrlKey || e.metaKey) && e.altKey && (e.key === 'a' || e.key === 'A')){ e.preventDefault(); openAdminLogin(); }
+});
+let brandTapCount = 0, brandTapTimer = null;
+$('brandHome').addEventListener('click', ()=>{
+  brandTapCount++;
+  clearTimeout(brandTapTimer);
+  brandTapTimer = setTimeout(()=>{ brandTapCount = 0; }, 1200);
+  if (brandTapCount >= 3){ brandTapCount = 0; openAdminLogin(); }
+});
+$('saveWa').addEventListener('click', async ()=>{
+  settings.waNumber = cleanPhone($('waNumber').value) || WHATSAPP_BUSINESS_NUMBER;
+  $('waNumber').value = settings.waNumber;
+  saveSettings(); applyPublicSettings();
+  if (sb && adminUnlocked){
+    const ok = await publishSettings();
+    toast(ok ? 'WhatsApp number published' : 'Saved here, but publishing failed');
+  } else {
+    toast('WhatsApp number saved');
+  }
+});
+
+// Admin tabs
+document.querySelectorAll('.adminTab').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const tab = btn.dataset.tab;
+    ['products','shipping','orders','security'].forEach(t=>{
+      const el = document.getElementById('tab'+t.charAt(0).toUpperCase()+t.slice(1));
+      if(el) el.classList.toggle('hide', t!==tab);
+    });
+    if (tab==='shipping') renderShippingSettings();
+    if (tab==='orders') renderOrders();
+    if (tab==='security') updateSecurityNotice();
+  });
+});
+
+// Shipping settings
+function countryByCode(code){ return COUNTRIES.find(c=>c.code===code); }
+function renderShippingSettings(){
+  const sel = $('shipCountry');
+  if (!sel.options.length){
+    COUNTRIES.forEach(c=>{ const o=document.createElement('option'); o.value=c.code; o.textContent=c.name; sel.appendChild(o); });
+  }
+  loadShipForm(sel.value || COUNTRIES[0].code);
+}
+function loadShipForm(code){
+  const cfg = settings.shipping[code] || {};
+  const form = $('shipForm');
+  form.innerHTML = `
+    <label class="flex items-center gap-2 font-mono text-xs"><input type="checkbox" id="shEnabled" ${cfg.enabled?'checked':''}/> Delivery enabled</label>
+    <input id="shPrice" class="input w-full px-3 py-2 text-sm" placeholder="Standard delivery price" value="${escapeHtml(cfg.standardPrice||'')}"/>
+    <input id="shFree" class="input w-full px-3 py-2 text-sm" placeholder="Free delivery threshold (optional)" value="${escapeHtml(cfg.freeThreshold||'')}"/>
+    <input id="shDelivery" class="input w-full px-3 py-2 text-sm" placeholder="Estimated delivery time" value="${escapeHtml(cfg.deliveryTime||'')}"/>
+    <input id="shMethods" class="input w-full px-3 py-2 text-sm" placeholder="Delivery methods (comma separated)" value="${escapeHtml((cfg.methods||[]).join(', '))}"/>
+    <label class="flex items-center gap-2 font-mono text-xs"><input type="checkbox" id="shCod" ${cfg.cod?'checked':''}/> Cash on Delivery enabled</label>
+    <input id="shCourier" class="input w-full px-3 py-2 text-sm" placeholder="Courier / provider name (optional)" value="${escapeHtml(cfg.courier||'')}"/>
+    <textarea id="shInstr" class="input w-full px-3 py-2 text-sm" rows="2" placeholder="Delivery instructions (optional)">${escapeHtml(cfg.instructions||'')}</textarea>
+  `;
+}
+$('shipCountry').addEventListener('change', e=>loadShipForm(e.target.value));
+$('saveShipBtn').addEventListener('click', ()=>{
+  const code = $('shipCountry').value;
+  const cfg = {
+    enabled: $('shEnabled').checked,
+    standardPrice: $('shPrice').value.trim(),
+    freeThreshold: $('shFree').value.trim(),
+    deliveryTime: $('shDelivery').value.trim(),
+    methods: $('shMethods').value.split(',').map(s=>s.trim()).filter(Boolean),
+    cod: $('shCod').checked,
+    courier: $('shCourier').value.trim(),
+    instructions: $('shInstr').value.trim()
+  };
+  settings.shipping[code] = cfg;
+  saveSettings();
+  if (sb && adminUnlocked) publishSettings();
+  $('shipMsg').textContent = 'Saved for ' + (countryByCode(code)?.name||code);
+  $('shipMsg').style.color = 'var(--gold)';
+});
+
+// Orders admin
+let ordersLoading = false;
+async function loadOrdersFromDb(){
+  if (!sb || !adminUnlocked) return;
+  try {
+    const { data, error } = await sb.from('orders').select('data').order('created_at', { ascending:false });
+    if (error) throw error;
+    if (Array.isArray(data)){
+      orders = data.map(r=>r.data).filter(Boolean);
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+    }
+  } catch(e) {
+    console.warn('Order load failed', e);
+  }
+}
+async function renderOrders(){
+  const q = ($('orderSearch').value||'').toLowerCase();
+  const statusF = $('orderStatusFilter').value;
+  if (!$('orderStatusFilter').options.length){
+    const all = document.createElement('option'); all.value=''; all.textContent='All statuses'; $('orderStatusFilter').appendChild(all);
+    ORDER_STATUSES.forEach(s=>{ const o=document.createElement('option'); o.value=s; o.textContent=s; $('orderStatusFilter').appendChild(o); });
+  }
+  if (sb && adminUnlocked && !ordersLoading){
+    ordersLoading = true;
+    if (!orders.length) $('ordersList').innerHTML = '<p class="font-mono text-xs" style="color:var(--muted)">Loading orders…</p>';
+    await loadOrdersFromDb();
+    ordersLoading = false;
+  }
+  const list = $('ordersList'); list.innerHTML='';
+  let filtered = orders.filter(o=>{
+    if (statusF && o.status !== statusF) return false;
+    if (q && !(o.orderNumber.toLowerCase().includes(q) || (o.customer.name||'').toLowerCase().includes(q) || (o.country||'').toLowerCase().includes(q))) return false;
+    return true;
+  });
+  if (!filtered.length){ list.innerHTML='<p class="font-mono text-xs" style="color:var(--muted)">No orders.</p>'; return; }
+  filtered.slice().reverse().forEach(o=>{
+    const row = document.createElement('div');
+    row.className = 'border p-3 cursor-pointer';
+    row.style.borderColor='var(--border)';
+    row.innerHTML = `
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-xs font-bold" style="color:var(--ink)">${escapeHtml(o.orderNumber)}</span>
+        <span class="font-mono text-[10px]" style="color:var(--muted)">${escapeHtml(o.createdAt)}</span>
+      </div>
+      <div class="font-body text-sm" style="color:var(--ink)">${escapeHtml(o.customer.name)} · ${escapeHtml(o.country)}</div>
+      <div class="font-mono text-[11px]" style="color:var(--muted)">${escapeHtml(o.status)} · ${escapeHtml(o.paymentStatus)} · ${escapeHtml(o.waStatus)}</div>
+    `;
+    row.onclick = ()=>showOrderDetail(o.id);
+    list.appendChild(row);
+  });
+}
+function showOrderDetail(id){
+  const o = orders.find(x=>x.id===id); if(!o) return;
+  const d = $('orderDetail');
+  d.innerHTML = `
+    <p class="font-display text-lg font-bold" style="color:var(--ink)">${escapeHtml(o.orderNumber)}</p>
+    <p class="font-mono text-xs" style="color:var(--muted)">Customer: ${escapeHtml(o.customer.name)} · ${escapeHtml(o.customer.phone)} · ${escapeHtml(o.customer.email||'')}</p>
+    <p class="font-mono text-xs" style="color:var(--muted)">WhatsApp: ${escapeHtml(o.customer.whatsapp || o.customer.phone)}</p>
+    <p class="font-mono text-xs" style="color:var(--muted)">Address: ${escapeHtml(o.customer.address)}, ${escapeHtml(o.customer.city)} ${escapeHtml(o.customer.state||'')} ${escapeHtml(o.customer.postal||'')} · ${escapeHtml(o.country)}</p>
+    <div class="border-t pt-2" style="border-color:var(--border)">
+      ${o.items.map(it=>`<div class="font-mono text-xs" style="color:var(--ink)">${escapeHtml(it.productName)} (${escapeHtml(it.color)}) x${it.qty} @ ${escapeHtml(it.unitPrice)}${Number(it.discountPct)>0 ? ` <span class="price-old" style="font-size:10px">${escapeHtml(it.originalUnitPrice||'')}</span>` : ''} ${it.sku?`[SKU ${escapeHtml(it.sku)}]`:''}</div>`).join('')}
+    </div>
+    <div class="font-mono text-xs" style="color:var(--ink)">Subtotal: ${escapeHtml(o.subtotal)} · Delivery: ${escapeHtml(o.shipping)} · Total: ${escapeHtml(o.total)} ${escapeHtml(o.currency)}</div>
+    <div class="font-mono text-xs" style="color:var(--muted)">Payment: ${escapeHtml(o.paymentMethod)} · ${escapeHtml(o.paymentStatus)} · Delivery method: ${escapeHtml(o.shippingMethod)}</div>
+    <div class="flex gap-2 flex-wrap mt-2">
+      <select id="osStatus" class="input px-2 py-1 text-xs">${ORDER_STATUSES.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select>
+      <select id="opStatus" class="input px-2 py-1 text-xs">${PAYMENT_STATUSES.map(s=>`<option ${s===o.paymentStatus?'selected':''}>${s}</option>`).join('')}</select>
+      <select id="owStatus" class="input px-2 py-1 text-xs">${WA_STATUSES.map(s=>`<option ${s===o.waStatus?'selected':''}>${s}</option>`).join('')}</select>
+      <button onclick="updateOrderStatus('${o.id}')" class="btn-primary px-3 py-1 text-xs font-mono uppercase">Update</button>
+    </div>
+  `;
+}
+async function updateOrderStatus(id){
+  const o = orders.find(x=>x.id===id); if(!o) return;
+  o.status = $('osStatus').value;
+  o.paymentStatus = $('opStatus').value;
+  o.waStatus = $('owStatus').value;
+  o.updatedAt = new Date().toISOString();
+  localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+  if (sb && adminUnlocked){
+    const { error } = await sb.from('orders').update({
+      status: o.status, payment_status: o.paymentStatus, wa_status: o.waStatus, data: o
+    }).eq('id', id);
+    if (error){ console.warn('Order update failed', error); toast('Updated here, but online update failed'); }
+  }
+  toast('Updated'); renderOrders(); showOrderDetail(id);
+}
+$('orderSearch').addEventListener('input', renderOrders);
+$('orderStatusFilter').addEventListener('change', renderOrders);
+
+// Checkout
+const COUNTRY_PHONE = { UAE:'+971', SA:'+966', QA:'+974', OM:'+968' };
+let nextOrderNumber = null;
+async function prefetchOrderNumber(){
+  nextOrderNumber = null;
+  if (!sb) return;
+  try {
+    const { data, error } = await sb.rpc('next_order_number');
+    if (!error && data) nextOrderNumber = String(data);
+  } catch(e) {}
+}
+function openCheckout(){
+  if(!cart.length){ toast('Cart is empty'); return; }
+  closeCart();
+  prefetchOrderNumber();
+  // populate country dropdown
+  const sel = $('coCountry');
+  if (!sel.options.length){
+    COUNTRIES.forEach(c=>{ const o=document.createElement('option'); o.value=c.code; o.textContent=c.name; sel.appendChild(o); });
+  }
+  ['coPhoneCode','coWhatsCode'].forEach(id=>{
+    const el = $(id);
+    if (!el.options.length){
+      COUNTRIES.forEach(c=>{ const o=document.createElement('option'); o.value=c.phone; o.textContent=c.phone; el.appendChild(o); });
+    }
+    el.onchange = ()=>{};
+  });
+  sel.onchange = ()=>updateCheckoutShipping();
+  updateCheckoutShipping();
+  renderCheckoutSummary();
+  $('checkoutView').classList.add('open');
+  document.body.classList.add('locked');
+}
+function closeCheckout(){ $('checkoutView').classList.remove('open'); document.body.classList.remove('locked'); }
+function getShipCfg(){ const code=$('coCountry').value; return settings.shipping[code] || {}; }
+function cartCurrency(){ const it = cart.find(x=>x.price); return it ? currencyOf(it.price) : 'AED'; }
+function checkoutDelivery(subtotal){
+  const pd = cartDelivery();
+  if (pd.any){
+    const missing = !pd.all;
+    return {
+      amount: pd.amount,
+      text: missing ? 'TBC for some items' : (pd.amount===0 ? 'Free' : moneyText(pd.amount, cartCurrency())),
+      known: !missing,
+      source: 'item'
+    };
+  }
+  const cfg = getShipCfg();
+  if (cfg.enabled){
+    const sp = parseMoney(cfg.standardPrice);
+    const ft = parseMoney(cfg.freeThreshold);
+    const amount = (ft>0 && subtotal>=ft) ? 0 : sp;
+    return { amount, text: amount===0 ? 'Free' : moneyText(amount, cartCurrency()), known:true, source:'country' };
+  }
+  return { amount:0, text:'TBC', known:false, source:'none' };
+}
+function updateCheckoutShipping(){
+  const code = $('coCountry').value;
+  const cfg = getShipCfg();
+  const info = $('coShippingInfo');
+  const methodSel = $('coMethod');
+  methodSel.innerHTML='';
+  const pd = cartDelivery();
+  info.style.color = (pd.any || cfg.enabled) ? 'var(--muted)' : '#8a6d3b';
+  let txt = '';
+  if (pd.any){
+    txt = 'Delivery is calculated from the item delivery charges.';
+  } else if (cfg.enabled){
+    if (cfg.deliveryTime) txt += `Delivery: ${cfg.deliveryTime}. `;
+    if (cfg.courier) txt += `Courier: ${cfg.courier}. `;
+    if (cfg.instructions) txt += cfg.instructions;
+  } else {
+    txt = 'Delivery cost will be confirmed on WhatsApp before dispatch.';
+  }
+  info.textContent = txt || 'Delivery available.';
+  methodSel.disabled = false;
+  (cfg.methods||[]).forEach(m=>{ const o=document.createElement('option'); o.value=m; o.textContent=m; methodSel.appendChild(o); });
+  if (!(cfg.methods||[]).length){ const o=document.createElement('option'); o.value='Standard'; o.textContent='Standard'; methodSel.appendChild(o); }
+  // phone code default
+  const phoneSel = $('coPhoneCode');
+  const c = countryByCode(code);
+  if (c){ phoneSel.value = COUNTRY_PHONE[code]; $('coWhatsCode').value = COUNTRY_PHONE[code]; }
+  renderCheckoutSummary();
+}
+function calcSubtotal(){ let t=0; cart.forEach(it=>{ t += parseMoney(it.price) * it.qty; }); return t; }
+function renderCheckoutSummary(){
+  const c = $('coSummary'); c.innerHTML='';
+  cart.forEach(it=>{
+    const d=document.createElement('div');
+    d.className='flex gap-3 mb-2';
+    const oldPrice = Number(it.discountPct)>0 && it.originalPrice ? `<span class="price-old" style="font-size:10px">${escapeHtml(it.originalPrice)}</span>` : '';
+    d.innerHTML=`<img src="${it.image}" style="width:48px;height:48px;object-fit:cover;"/><div class="flex-1"><div class="font-display text-sm font-bold" style="color:var(--ink)">${escapeHtml(it.productName)} — ${escapeHtml(it.color)}</div><div class="font-mono text-[11px]" style="color:var(--muted)">${it.qty} × ${escapeHtml(it.price)}${oldPrice}</div></div>`;
+    c.appendChild(d);
+  });
+  const subtotal = calcSubtotal();
+  const cur = cartCurrency();
+  const del = checkoutDelivery(subtotal);
+  $('coSubtotal').textContent = moneyText(subtotal, cur);
+  $('coShipping').textContent = del.text;
+  $('coTotal').textContent = moneyText(subtotal + (del.known ? del.amount : 0), cur);
+}
+$('coCountry').addEventListener('change', ()=>{ updateCheckoutShipping(); });
+
+let orderInProgress = false;
+function placeOrder(){
+  if (orderInProgress) return;
+  orderInProgress = true;
+  const err = $('coError'); err.textContent='';
+  const code = $('coCountry').value;
+  const cfg = getShipCfg();
+  const name = $('coName').value.trim();
+  const phone = $('coPhone').value.trim();
+  const whatsapp = $('coWhatsApp').value.trim();
+  const address = $('coAddress').value.trim();
+  const city = $('coCity').value.trim();
+  if (!name || !phone || !address || !city){ err.textContent='Please fill required fields.'; orderInProgress=false; return; }
+  // idempotency: prevent duplicate by checking last order within 10s? Simple: disable button
+  $('placeOrderBtn').disabled = true;
+  const subtotal = calcSubtotal();
+  const del = checkoutDelivery(subtotal);
+  const shipping = del.known ? del.amount : 0;
+  const total = subtotal + shipping;
+  const currency = cartCurrency();
+  const phoneFull = $('coPhoneCode').value + phone;
+  const whatsappFull = whatsapp ? ($('coWhatsCode').value + whatsapp) : phoneFull;
+  // Order number: prefer the shared Supabase sequence so numbers never collide across devices.
+  let orderNumber = nextOrderNumber;
+  nextOrderNumber = null;
+  if (!orderNumber){
+    let counter = parseInt(localStorage.getItem(ORDER_COUNTER_KEY)||'0')+1;
+    localStorage.setItem(ORDER_COUNTER_KEY, String(counter));
+    orderNumber = 'AUV-2026-' + String(counter).padStart(6,'0') + '-' + Math.random().toString(36).slice(2,4).toUpperCase();
+  }
+  const order = {
+    id: 'o_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),
+    orderNumber,
+    customer: { name, phone: phoneFull, whatsapp: whatsappFull, email: $('coEmail').value.trim(), address, city, state: $('coState').value.trim(), postal: $('coPostal').value.trim(), instructions: $('coNotes').value.trim() },
+    country: countryByCode(code)?.name || code,
+    countryCode: code,
+    items: cart.map(it=>({ productId:it.productId, productName:it.productName, variantId:it.variantId, color:it.color, sku:it.sku, image:it.image, unitPrice:it.price, originalUnitPrice:it.originalPrice||it.price, discountPct:it.discountPct||0, delivery:it.delivery||'', qty:it.qty, itemTotal: parseMoney(it.price)*it.qty })),
+    subtotal: subtotal.toLocaleString(),
+    shipping: del.text,
+    deliverySource: del.source,
+    total: total.toLocaleString(),
+    currency,
+    shippingMethod: del.source==='item' ? 'Item delivery' : ($('coMethod').value || 'Standard'),
+    paymentMethod: 'WhatsApp / COD',
+    paymentStatus: 'Unpaid',
+    status: 'Pending',
+    waStatus: 'Confirmation Pending',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+  orders.push(order);
+  localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+  // Save the order to Supabase for the owner's shared Orders panel (background, non-blocking).
+  if (sb){
+    sb.from('orders').insert({
+      id: order.id,
+      order_no: order.orderNumber,
+      created_at: order.createdAt,
+      customer: order.customer,
+      items: order.items,
+      totals: { subtotal: order.subtotal, shipping: order.shipping, total: order.total, currency: order.currency },
+      status: order.status,
+      payment_status: order.paymentStatus,
+      wa_status: order.waStatus,
+      data: order
+    }).then(({ error }) => {
+      if (error) console.warn('Online order save failed', error);
+    });
+  }
+  // Open WhatsApp immediately with the complete pre-filled order message.
+  openOrderWhatsApp(order);
+  // clear cart
+  cart = []; saveCart(); renderCart();
+  $('placeOrderBtn').disabled = false;
+  orderInProgress = false;
+  closeCheckout();
+  showOrderSuccess(order);
+}
+
+function showOrderSuccess(order){
+  $('osNumber').textContent = order.orderNumber;
+  const d = $('osDetails');
+  d.innerHTML = `
+    <div class="card p-6 space-y-2">
+      <div class="font-mono text-xs" style="color:var(--muted)">Customer: ${escapeHtml(order.customer.name)} · Phone: ${escapeHtml(order.customer.phone)} · WhatsApp: ${escapeHtml(order.customer.whatsapp || order.customer.phone)}</div>
+      <div class="font-mono text-xs" style="color:var(--muted)">Delivery: ${escapeHtml(order.customer.address)}, ${escapeHtml(order.customer.city)}, ${escapeHtml(order.country)}</div>
+      <div class="border-t pt-2" style="border-color:var(--border)">
+        ${order.items.map(it=>`<div class="font-mono text-xs" style="color:var(--ink)">${escapeHtml(it.productName)} (${escapeHtml(it.color)}) x${it.qty} @ ${escapeHtml(it.unitPrice)}${Number(it.discountPct)>0 ? ` <span class="price-old" style="font-size:10px">${escapeHtml(it.originalUnitPrice||'')}</span>` : ''}</div>`).join('')}
+      </div>
+      <div class="font-mono text-xs" style="color:var(--ink)">Subtotal: ${escapeHtml(order.currency)} ${escapeHtml(order.subtotal)} · Delivery: ${escapeHtml(order.shipping)} · Total: ${escapeHtml(order.currency)} ${escapeHtml(order.total)}</div>
+      <div class="font-mono text-xs" style="color:var(--muted)">Payment: ${escapeHtml(order.paymentMethod)} · ${escapeHtml(order.paymentStatus)} · WhatsApp: ${escapeHtml(order.waStatus)}</div>
+    </div>
+  `;
+  $('osWaBtn').onclick = ()=>openOrderWhatsApp(order);
+  $('orderSuccessView').classList.add('open');
+  document.body.classList.add('locked');
+}
+function closeOrderSuccess(){ $('orderSuccessView').classList.remove('open'); document.body.classList.remove('locked'); }
+function orderWhatsAppMessage(order){
+  let msg = `Order Confirmation - AUVYRON\n`;
+  msg += `Order Number: ${order.orderNumber}\n`;
+  msg += `Customer: ${order.customer.name}\n`;
+  msg += `Phone: ${order.customer.phone}\n`;
+  msg += `WhatsApp: ${order.customer.whatsapp || order.customer.phone}\n`;
+  msg += `Country: ${order.country}\n`;
+  msg += `Address: ${order.customer.address}, ${order.customer.city}\n\n`;
+  msg += `LOCATION PIN: Kindly pin your location in this WhatsApp chat so we can deliver your order accurately.\n\n`;
+  msg += `Items:\n`;
+  order.items.forEach(it=>{
+    if (Number(it.discountPct)>0){
+      msg += `- ${it.productName} (${it.color}) x${it.qty}\n`;
+      msg += `  Original: ${it.originalUnitPrice || it.unitPrice}\n`;
+      msg += `  Discount: ${it.discountPct}%\n`;
+      msg += `  Unit price: ${it.unitPrice} (SKU: ${it.sku||'n/a'})\n`;
+    } else {
+      msg += `- ${it.productName} (${it.color}) x${it.qty} @ ${it.unitPrice} (SKU: ${it.sku||'n/a'})\n`;
+    }
+  });
+  msg += `\nSubtotal: ${order.currency} ${order.subtotal}\nDelivery: ${order.shipping}\nTotal: ${order.currency} ${order.total}\n`;
+  msg += `Payment: ${order.paymentMethod}\n`;
+  msg += `URL: ${window.location.href}\n`;
+  return msg;
+}
+function openOrderWhatsApp(order){
+  if (openWhatsApp(orderWhatsAppMessage(order))){
+    toast('WhatsApp opened. Press Send to confirm.');
+  }
+}
+
+// Mobile menu
+
+const menu = $('mobileMenu');
+$('menuToggle').addEventListener('click', ()=>{ menu.classList.add('open'); document.body.classList.add('menu-open'); });
+$('menuClose').addEventListener('click', ()=>{ menu.classList.remove('open'); document.body.classList.remove('menu-open'); });
+document.querySelectorAll('.mobile-link').forEach(a=>a.addEventListener('click',()=>{ menu.classList.remove('open'); document.body.classList.remove('menu-open'); }));
+
+// Scroll reveal
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Hero entrance
+setTimeout(()=>{ document.querySelectorAll('.hero-bg,.hero-label,.hero-title,.hero-sub,.hero-cta').forEach(el=>el.classList.add('in')); },100);
+
+// init
+renderGrid();
+applyPublicSettings();
+updateCartCount();
+updateSecurityNotice();
+(async () => {
+  if (!sb) return;
+  try {
+    const { data } = await sb.auth.getSession();
+    if (data && data.session){
+      adminUnlocked = true;
+      updateSecurityNotice();
+    }
+  } catch(e) {}
+  await loadStoreFromSupabase();
+})();
+if (location.hash === '#admin' || new URLSearchParams(location.search).has('admin')){
+  setTimeout(openAdminLogin, 250);
+}
+</script>
+
+<script>
+(function(){
+  const container = document.getElementById('watch3d');
+  if(!container || typeof THREE === 'undefined') return;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  camera.position.set(0, 0, 6);
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  renderer.setSize(container.clientWidth || 360, container.clientHeight || 360);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  container.appendChild(renderer.domElement);
+  const ambient = new THREE.AmbientLight(0xffffff, 0.5);
+  scene.add(ambient);
+  const key = new THREE.DirectionalLight(0xffffff, 0.9);
+  key.position.set(3, 4, 5);
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0xC6A56B, 0.7);
+  rim.position.set(-4, -2, -3);
+  scene.add(rim);
+  const group = new THREE.Group();
+  scene.add(group);
+  const watchCase = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.18, 24, 64), new THREE.MeshStandardMaterial({ color: 0x0B0B0B, metalness: 0.9, roughness: 0.25 }));
+  group.add(watchCase);
+  const dial = new THREE.Mesh(new THREE.CircleGeometry(1.42, 64), new THREE.MeshStandardMaterial({ color: 0xF5F1E8, metalness: 0.1, roughness: 0.6 }));
+  dial.position.z = 0.05;
+  group.add(dial);
+  for(let i=0;i<12;i++){
+    const a = (i/12)*Math.PI*2;
+    const marker = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.18, 0.02), new THREE.MeshStandardMaterial({ color: i%3===0 ? 0xC6A56B : 0x8C8C8C, metalness:0.5, roughness:0.4 }));
+    marker.position.set(Math.sin(a)*1.3, Math.cos(a)*1.3, 0.07);
+    marker.rotation.z = -a;
+    group.add(marker);
+  }
+  const hourHand = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.9, 0.03), new THREE.MeshStandardMaterial({ color:0x0B0B0B }));
+  hourHand.position.set(0, 0.4, 0.08); hourHand.rotation.z = 0.6; group.add(hourHand);
+  const minHand = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.2, 0.03), new THREE.MeshStandardMaterial({ color:0x0B0B0B }));
+  minHand.position.set(0, 0.55, 0.09); minHand.rotation.z = -0.4; group.add(minHand);
+  const secHand = new THREE.Mesh(new THREE.BoxGeometry(0.02, 1.3, 0.02), new THREE.MeshStandardMaterial({ color:0xC6A56B }));
+  secHand.position.set(0, 0.6, 0.1); secHand.rotation.z = 1.2; group.add(secHand);
+  const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,0.15,16), new THREE.MeshStandardMaterial({color:0x0B0B0B,metalness:0.9,roughness:0.2}));
+  crown.rotation.z = Math.PI/2; crown.position.set(1.75,0,0); group.add(crown);
+  group.rotation.x = 0.3;
+  let isDragging=false, prevX=0, prevY=0, rotX=0.3, rotY=0;
+  const el = renderer.domElement;
+  el.style.pointerEvents = 'auto';
+  el.addEventListener('mousedown', e=>{ isDragging=true; prevX=e.clientX; prevY=e.clientY; });
+  window.addEventListener('mouseup', ()=>isDragging=false);
+  window.addEventListener('mousemove', e=>{ if(!isDragging) return; const dx=e.clientX-prevX, dy=e.clientY-prevY; rotY+=dx*0.01; rotX+=dy*0.01; prevX=e.clientX; prevY=e.clientY; });
+  el.addEventListener('touchstart', e=>{ isDragging=true; prevX=e.touches[0].clientX; prevY=e.touches[0].clientY; });
+  window.addEventListener('touchend', ()=>isDragging=false);
+  window.addEventListener('touchmove', e=>{ if(!isDragging) return; const dx=e.touches[0].clientX-prevX, dy=e.touches[0].clientY-prevY; rotY+=dx*0.01; rotX+=dy*0.01; prevX=e.touches[0].clientX; prevY=e.touches[0].clientY; });
+  function resize(){ const w=container.clientWidth||360; const h=container.clientHeight||360; camera.aspect=w/h; camera.updateProjectionMatrix(); renderer.setSize(w,h); }
+  window.addEventListener('resize', resize);
+  const clock = new THREE.Clock();
+  function animate(){ requestAnimationFrame(animate); if(!isDragging) rotY+=0.005; group.rotation.y=rotY; group.rotation.x=rotX+0.15*Math.sin(clock.getElapsedTime()*0.5); secHand.rotation.z=(Date.now()/1000)*(Math.PI*2/60)*-1+1.2; renderer.render(scene,camera); }
+  animate();
+})();
+</script>
+</body>
+</html>
