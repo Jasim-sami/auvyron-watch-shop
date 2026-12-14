@@ -2,6 +2,17 @@
 
 The site is static and needs **no build step, no server and no environment variables**. The catalogue, orders and admin login are handled by the already-configured Supabase project.
 
+## Current deployment
+
+- Live URL: <https://auvyron-watch-shop.vercel.app>
+- Admin URL: <https://auvyron-watch-shop.vercel.app/?admin=1>
+- GitHub repository: <https://github.com/Jasim-sami/auvyron-watch-shop> (private)
+- Vercel project: `jasimsami009-2288/auvyron-watch-shop` (Hobby plan), connected to the `main` branch of the GitHub repository.
+- Vercel settings: Framework Preset **Other**, Root Directory empty, Build Command empty, Output Directory empty.
+- Every push to `main` triggers a new production deployment. Catalogue changes made in Admin are saved straight to Supabase and do not require a push.
+
+The steps below are the recovery/manual setup reference.
+
 ## What gets uploaded
 
 Put these at the **root** of the GitHub repository:
@@ -51,7 +62,7 @@ git push -u origin main
    - **Output Directory:** leave empty
 5. Click **Deploy**.
 
-You get a free URL such as `https://auvyron-watch-shop.vercel.app`. Every future push to `main` redeploys automatically.
+The production URL is `https://auvyron-watch-shop.vercel.app`. Every future push to `main` redeploys automatically. The current Vercel project is already connected to this repository, so a manual import is only needed if the project is ever deleted.
 
 ## 3. After deploying — test checklist
 

@@ -2,6 +2,15 @@
 
 A luxury watch boutique site with a WhatsApp order flow and a free Supabase backend. Customers browse the collection, choose a watch, and send a fully pre-filled order to WhatsApp. The owner manages the live catalogue, delivery settings and orders from a hidden admin panel.
 
+## Live site
+
+- Website: <https://auvyron-watch-shop.vercel.app>
+- Admin: <https://auvyron-watch-shop.vercel.app/?admin=1>
+- Source: <https://github.com/Jasim-sami/auvyron-watch-shop> (private)
+- Hosting: Vercel project `auvyron-watch-shop`, connected to the `main` branch of the GitHub repository. Pushing to `main` redeploys automatically.
+
+Catalogue, orders and settings live in Supabase, so adding or editing a watch in Admin does **not** need a GitHub push or a Vercel redeploy.
+
 ## Run locally
 
 Option A — double-click `start.bat`.
